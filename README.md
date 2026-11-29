@@ -71,7 +71,7 @@ Para detener el servidor de desarrollo, presione:
 
 ## Conexión con la API
 
-El inicio de sesión, el registro, la gestión de usuarios y el catálogo de productos (tienda y panel) usan la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express y PostgreSQL, desplegada en AWS Lambda y RDS). Las solicitudes se hacen con **Axios**.
+El inicio de sesión, el registro, la gestión de usuarios, el catálogo de productos (tienda y panel) y los pedidos (checkout, mis pedidos y panel) usan la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express y PostgreSQL, desplegada en AWS Lambda y RDS). Las solicitudes se hacen con **Axios**.
 
 ### Configuración
 
@@ -97,16 +97,19 @@ Esto aplica al desarrollo local. En el servidor la página llama a la API a trav
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | Instancia de Axios | `src/services/api.js` | Dirección base, tiempo máximo y token `Bearer` de la sesión |
-| Services | `src/services/sesionService.js`, `src/services/usuarioService.js`, `src/services/productoService.js` | Una función por operación de la API |
+| Services | `src/services/sesionService.js`, `src/services/usuarioService.js`, `src/services/productoService.js`, `src/services/pedidoService.js` | Una función por operación de la API |
 | DTO | `src/dto/usuario.dto.js`, `src/dto/producto.dto.js` | Arma el cuerpo que exige la API y adapta sus respuestas |
 | Estado del catálogo | `src/context/ProductosContext.jsx` | Carga los productos al iniciar y expone `cargando`, `error` y las operaciones del CRUD |
+| Estado de los pedidos | `src/context/PedidosContext.jsx` | Pide los pedidos a la API: el Cliente recibe solo los suyos y el personal, todos |
+| Sesión | `src/context/SesionContext.jsx` | Guarda `{ token, usuario }` en `localStorage`; al recibir un `401` con el token actual, cierra la sesión |
 | Errores | `src/services/errores.js` | Convierte los errores de Axios en mensajes para la pantalla |
 
 ### Qué sigue siendo local
 
-- **Pedidos y carrito**: se siguen guardando en `localStorage` hasta que se conecten los endpoints de pedidos. Por eso el stock descontado al comprar solo cambia en la pantalla.
+- **Carrito**: se guarda en `localStorage`. Al confirmar la compra, la API valida el stock (`409` si no alcanza), descuenta el inventario y registra el pedido.
 - **Categorías**: la lista sigue siendo local. Un producto solo se puede guardar en una categoría que también exista en el backend; si no, la API responde `400`.
-- **Stock crítico, precio de oferta y galería**: la API no los guarda (corresponden al examen final). `src/dto/producto.dto.js` los completa con los datos locales del mismo código (`src/data/listaProductos.js`), junto con la imagen cuando la API no trae una.
+- **Stock crítico y galería**: la API no los guarda (corresponden al examen final). `src/dto/producto.dto.js` los completa con los datos locales del mismo código (`src/data/listaProductos.js`), junto con la imagen cuando la API no trae una. El precio de oferta sí viene de la API (`precioPromocional`).
+- **Mensajes de contacto**: se guardan en `localStorage`.
 
 En la tienda y en el panel, los productos se identifican por su código (`/producto/GA001`), igual que antes. El id numérico que usa la API se guarda en `idApi` y solo se usa para modificar y eliminar.
 
