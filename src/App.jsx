@@ -24,6 +24,7 @@ import { CategoriasProvider } from "./context/CategoriasContext";
 import { CarritoProvider } from "./context/CarritoContext";
 import { SesionProvider } from "./context/SesionContext";
 import { PedidosProvider } from "./context/PedidosContext";
+import { RutaSoloAdministrador } from "./components/templates/RutaSoloAdministrador/RutaSoloAdministrador";
 import NoEncontrado from "./pages/NoEncontrado";
 import AdminVerProducto from "./pages/admin/AdminVerProducto";
 import AdminNuevoProducto from "./pages/admin/AdminNuevoProducto";
@@ -82,10 +83,10 @@ export default function App() {
                   <Route path="/admin/pedidos/:id" element={<AdminVerPedido />} />
                   <Route path="/admin/reportes" element={<AdminReportes />} />
                   <Route path="/admin/perfil" element={<AdminPerfil />} />
-                  <Route path="/admin/usuarios" element={<AdminUsuarios />} />
-                  <Route path="/admin/usuarios/:id" element={<VerUsuario />} />
-                  <Route path="/admin/usuarios/nuevo" element={<AdminNuevoUsuario />} />
-                  <Route path="/admin/usuarios/:id/editar" element={<AdminEditarUsuario />} />
+                  <Route path="/admin/usuarios" element={<RutaSoloAdministrador><AdminUsuarios /></RutaSoloAdministrador>} />
+                  <Route path="/admin/usuarios/:id" element={<RutaSoloAdministrador><VerUsuario /></RutaSoloAdministrador>} />
+                  <Route path="/admin/usuarios/nuevo" element={<RutaSoloAdministrador><AdminNuevoUsuario /></RutaSoloAdministrador>} />
+                  <Route path="/admin/usuarios/:id/editar" element={<RutaSoloAdministrador><AdminEditarUsuario /></RutaSoloAdministrador>} />
                   <Route path="*" element={<NoEncontrado />} />
                 </Routes>
               </BrowserRouter>
