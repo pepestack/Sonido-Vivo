@@ -42,8 +42,9 @@ import AdminPerfil from "./pages/admin/AdminPerfil";
 
 export default function App() {
   return (
-    <ProductosProvider>
-      <CategoriasProvider>
+    <CategoriasProvider>
+      {/* dentro de CategoriasProvider: al guardar un producto se necesita el nombre de su categoría */}
+      <ProductosProvider>
         <SesionProvider>
           <CarritoProvider>
             <PedidosProvider>
@@ -93,7 +94,7 @@ export default function App() {
             </PedidosProvider>
           </CarritoProvider>
         </SesionProvider>
-      </CategoriasProvider>
-    </ProductosProvider>
+      </ProductosProvider>
+    </CategoriasProvider>
   )
 }

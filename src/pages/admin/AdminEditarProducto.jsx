@@ -22,7 +22,7 @@ export default function AdminEditarProducto() {
   const producto = productosCtx.obtenerProducto(params.id)
   useTituloPagina('Editar producto')
 
-  if (productosCtx.cargando) {
+  if (productosCtx.cargando || categoriasCtx.cargando) {
     return (
       <PlantillaPrivada>
         <MensajeEstado tipo="neutro">Cargando producto...</MensajeEstado>
@@ -76,7 +76,7 @@ export default function AdminEditarProducto() {
             skuEnUso={(sku) => sku !== params.id && Boolean(productosCtx.obtenerProducto(sku))}
             onEnviar={guardar}
             onCancelar={() => navigate('/admin/productos')}
-            error={error}
+            error={error || categoriasCtx.error}
             erroresServidor={erroresServidor}
             cargando={cargando}
           />

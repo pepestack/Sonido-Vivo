@@ -2,13 +2,13 @@ export const CLAVES = {
   productos: 'productosSonidoVivo',
   carrito: 'carritoSonidoVivo',
   sesion: 'sesionSonidoVivo',
-  categorias: 'categoriasSonidoVivo',
   mensajes: 'mensajesSonidoVivo',
 }
 
-// los usuarios ahora vienen de la API: se borra la copia local que guardaban las versiones anteriores
+// los usuarios y las categorías ahora vienen de la API: se borra la copia local que guardaban las versiones anteriores
 try {
   localStorage.removeItem('usuariosSonidoVivo')
+  localStorage.removeItem('categoriasSonidoVivo')
 } catch {
   // localStorage bloqueado: no hay nada que limpiar
 }

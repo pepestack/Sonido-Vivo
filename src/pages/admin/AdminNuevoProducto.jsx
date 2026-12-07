@@ -43,7 +43,7 @@ export default function AdminNuevoProducto() {
             onEnviar={guardar}
             onCancelar={() => navigate('/admin/productos')}
             textoCancelar="Cancelar registro"
-            error={error}
+            error={error || categoriasCtx.error}
             erroresServidor={erroresServidor}
             cargando={cargando}
           />

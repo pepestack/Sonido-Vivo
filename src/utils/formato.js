@@ -1,5 +1,3 @@
-import { categorias } from '../data/categorias'
-
 export function formatoDinero(monto) {
   return `$${Number(monto).toLocaleString('es-CL')}`
 }
@@ -14,8 +12,8 @@ export function iniciales(nombre) {
     .join('')
 }
 
-// lista: las categorías actuales (del contexto); si no llega, se usan las iniciales
-export function nombreCategoria(valor, lista = categorias) {
+// lista: las categorías actuales (del contexto)
+export function nombreCategoria(valor, lista = []) {
   return lista.find((categoria) => categoria.valor === valor)?.texto ?? valor
 }
 

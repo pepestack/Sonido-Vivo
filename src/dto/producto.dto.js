@@ -1,5 +1,5 @@
 import { productosIniciales } from '../data/listaProductos'
-import { generarValor, nombreCategoria } from '../utils/formato'
+import { generarValor } from '../utils/formato'
 
 function extrasLocales(codigo) {
   return productosIniciales.find((producto) => producto.id === codigo) ?? {}
@@ -31,14 +31,15 @@ function numeroOpcional(valor) {
   return valor === '' || valor === null || valor === undefined ? null : Number(valor)
 }
 
-export function productoRequestDto(producto) {
+// nombreCategoria: la API identifica la categoría por su nombre y el front por su valor (slug)
+export function productoRequestDto(producto, nombreCategoria) {
   return {
     codigo: producto.id.trim().toUpperCase(),
     nombre: producto.nombre.trim(),
     marca: producto.marca.trim(),
     modelo: producto.modelo.trim(),
     descripcion: producto.descripcion?.trim() || null,
-    categoria: nombreCategoria(producto.categoria),
+    categoria: nombreCategoria,
     precio: Number(producto.precio),
     // el PUT reemplaza todo: si no se envía, la promoción existente se borra
     precioPromocional: numeroOpcional(producto.precioPromocional),

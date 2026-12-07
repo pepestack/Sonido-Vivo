@@ -1,34 +1,40 @@
-import { categorias as categoriasIniciales } from '../data/categorias'
-import { CLAVES, guardar, leer } from '../utils/almacenamiento'
-import { generarValor } from '../utils/formato'
+import { api } from './api'
+import { categoriaDesdeRespuesta, categoriaRequestDto } from '../dto/categoria.dto'
 
-// categorías: [{ valor, texto }]. valor es el identificador (va en la URL y en producto.categoria);
-// texto es el nombre que se muestra. Tienen la misma forma que las opciones de un Selector.
+// categorías: [{ id, valor, texto }]. id es el de la API; valor va en la URL y en producto.categoria
 
-export function obtenerCategorias() {
-  return leer(CLAVES.categorias, categoriasIniciales)
+export async function listarCategorias() {
+  const respuesta = await api.get('/categorias')
+  return respuesta.data.map(categoriaDesdeRespuesta)
 }
 
-export function guardarCategorias(categorias) {
-  guardar(CLAVES.categorias, categorias)
+export async function crearCategoria(texto) {
+  const respuesta = await api.post('/categorias', categoriaRequestDto(texto))
+  return categoriaDesdeRespuesta(respuesta.data)
 }
 
-export function agregar(categorias, texto) {
-  return [...categorias, { valor: generarValor(texto), texto: texto.trim() }]
+export async function modificarCategoria(id, texto) {
+  const respuesta = await api.put(`/categorias/${id}`, categoriaRequestDto(texto))
+  return categoriaDesdeRespuesta(respuesta.data)
 }
 
-// Solo cambia el nombre visible: el valor se mantiene porque los productos y las URL lo usan
-export function actualizar(categorias, valor, texto) {
-  return categorias.map((categoria) =>
-    categoria.valor === valor ? { ...categoria, texto: texto.trim() } : categoria,
-  )
+export async function eliminarCategoria(id) {
+  await api.delete(`/categorias/${id}`)
 }
 
-export function eliminar(categorias, valor) {
-  return categorias.filter((categoria) => categoria.valor !== valor)
+export function agregar(categorias, nueva) {
+  return [...categorias, nueva]
 }
 
-// Agrega a cada categoría cuántos productos tiene: [{ valor, texto, cantidad }]
+export function reemplazar(categorias, actualizada) {
+  return categorias.map((categoria) => (categoria.id === actualizada.id ? actualizada : categoria))
+}
+
+export function eliminar(categorias, id) {
+  return categorias.filter((categoria) => categoria.id !== id)
+}
+
+// Agrega a cada categoría cuántos productos tiene: [{ id, valor, texto, cantidad }]
 export function conCantidades(categorias, productos) {
   return categorias.map((categoria) => ({
     ...categoria,

@@ -1,4 +1,5 @@
 import { Form } from 'react-bootstrap'
+import { MensajeEstado } from '../../atoms/MensajeEstado/MensajeEstado'
 import { CampoFormulario } from '../../molecules/CampoFormulario/CampoFormulario'
 import { TarjetaFormulario } from '../../molecules/TarjetaFormulario/TarjetaFormulario'
 import { useFormulario } from '../../../hooks/useFormulario'
@@ -6,15 +7,12 @@ import { generarValor } from '../../../utils/formato'
 import { LARGO_MAXIMO_CATEGORIA, validarCategoria } from '../../../utils/validaciones'
 
 // Formulario compartido para crear y editar categorías.
-// textoInicial: el nombre actual (al editar); valorFijo: el valor que no cambia al editar
+// textoInicial: el nombre actual (al editar); error: mensaje de la API si no se pudo guardar
 // valorEnUso(valor): indica si ese valor ya pertenece a otra categoría
 // onEnviar(texto): recibe el nombre validado y sin espacios sobrantes
 export function FormularioCategoria(props) {
   const formulario = useFormulario({ texto: props.textoInicial ?? '' })
   const texto = formulario.valores.texto
-
-  // al crear, la dirección se arma con el nombre; al editar, se mantiene la original
-  const valor = props.valorFijo ?? generarValor(texto)
 
   function manejarEnvio(evento) {
     evento.preventDefault()
@@ -30,6 +28,7 @@ export function FormularioCategoria(props) {
       textoGuardar="Guardar Categoría"
       onEnviar={manejarEnvio}
       onCancelar={props.onCancelar}
+      cargando={props.cargando}
     >
       <CampoFormulario
         id="texto"
@@ -43,9 +42,10 @@ export function FormularioCategoria(props) {
         className="mb-1"
       />
       <Form.Text className="d-block text-muted">
-        Dirección en la tienda: /categoria/{valor || '...'}
-        {props.valorFijo && ' (no cambia al editar, para no romper los productos ni los enlaces)'}
+        Dirección en la tienda: /categoria/{generarValor(texto) || '...'}
+        {props.textoInicial && ' (si cambias el nombre, los enlaces antiguos dejan de funcionar)'}
       </Form.Text>
+      <MensajeEstado tipo="error">{props.error}</MensajeEstado>
     </TarjetaFormulario>
   )
 }
