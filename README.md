@@ -26,12 +26,23 @@
 - Sebastian Apablaza (se.apablazap@duocuc.cl)
 
 ## Tabla de Contenidos
+- [Direcciones públicas](#direcciones-públicas)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Ejecución](#ejecución)
 - [Conexión con la API](#conexión-con-la-api)
 - [Despliegue con Caddy](#despliegue-con-caddy)
 - [Pruebas unitarias](#pruebas-unitarias)
 - [Material Complementario](#material-complementario)
+
+## Direcciones públicas
+
+| Recurso | Dirección |
+|---|---|
+| Página web (EC2 + Caddy) | `http://<ip-publica-ec2>` |
+| API (AWS Lambda) | `https://<url-id>.lambda-url.<region>.on.aws/api/v1` |
+| Swagger UI | `https://<url-id>.lambda-url.<region>.on.aws/api-docs` |
+
+Swagger se abre con la dirección de Lambda, porque Caddy solo reenvía las rutas `/api/`.
 
 ## Estructura del proyecto
 
@@ -71,7 +82,7 @@ Para detener el servidor de desarrollo, presione:
 
 ## Conexión con la API
 
-El inicio de sesión, el registro, la gestión de usuarios, el catálogo de productos (tienda y panel) y los pedidos (checkout, mis pedidos y panel) usan la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express y PostgreSQL, desplegada en AWS Lambda y RDS). Las solicitudes se hacen con **Axios**.
+El inicio de sesión, el registro, la gestión de usuarios, el catálogo de productos (tienda y panel), las categorías y los pedidos (checkout, mis pedidos y panel) usan la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express y PostgreSQL, desplegada en AWS Lambda y RDS). Las solicitudes se hacen con **Axios**.
 
 ### Configuración
 
@@ -97,9 +108,10 @@ Esto aplica al desarrollo local. En el servidor la página llama a la API a trav
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | Instancia de Axios | `src/services/api.js` | Dirección base, tiempo máximo y token `Bearer` de la sesión |
-| Services | `src/services/sesionService.js`, `src/services/usuarioService.js`, `src/services/productoService.js`, `src/services/pedidoService.js` | Una función por operación de la API |
-| DTO | `src/dto/usuario.dto.js`, `src/dto/producto.dto.js` | Arma el cuerpo que exige la API y adapta sus respuestas |
+| Services | `src/services/sesionService.js`, `src/services/usuarioService.js`, `src/services/productoService.js`, `src/services/categoriaService.js`, `src/services/pedidoService.js` | Una función por operación de la API |
+| DTO | `src/dto/usuario.dto.js`, `src/dto/producto.dto.js`, `src/dto/categoria.dto.js` | Arma el cuerpo que exige la API y adapta sus respuestas |
 | Estado del catálogo | `src/context/ProductosContext.jsx` | Carga los productos al iniciar y expone `cargando`, `error` y las operaciones del CRUD |
+| Estado de las categorías | `src/context/CategoriasContext.jsx` | Carga las categorías al iniciar y expone `cargando`, `error` y las operaciones del CRUD |
 | Estado de los pedidos | `src/context/PedidosContext.jsx` | Pide los pedidos a la API: el Cliente recibe solo los suyos y el personal, todos |
 | Sesión | `src/context/SesionContext.jsx` | Guarda `{ token, usuario }` en `localStorage`; al recibir un `401` con el token actual, cierra la sesión |
 | Errores | `src/services/errores.js` | Convierte los errores de Axios en mensajes para la pantalla |
@@ -107,11 +119,12 @@ Esto aplica al desarrollo local. En el servidor la página llama a la API a trav
 ### Qué sigue siendo local
 
 - **Carrito**: se guarda en `localStorage`. Al confirmar la compra, la API valida el stock (`409` si no alcanza), descuenta el inventario y registra el pedido.
-- **Categorías**: la lista sigue siendo local. Un producto solo se puede guardar en una categoría que también exista en el backend; si no, la API responde `400`.
 - **Stock crítico y galería**: la API no los guarda (corresponden al examen final). `src/dto/producto.dto.js` los completa con los datos locales del mismo código (`src/data/listaProductos.js`), junto con la imagen cuando la API no trae una. El precio de oferta sí viene de la API (`precioPromocional`).
 - **Mensajes de contacto**: se guardan en `localStorage`.
 
 En la tienda y en el panel, los productos se identifican por su código (`/producto/GA001`), igual que antes. El id numérico que usa la API se guarda en `idApi` y solo se usa para modificar y eliminar.
+
+La dirección de una categoría (`/categoria/baterias`) se arma con su nombre. Al renombrarla, sus productos se mantienen, porque en la base de datos apuntan al id de la categoría, pero su dirección cambia y los enlaces antiguos dejan de funcionar.
 
 ## Despliegue con Caddy
 
