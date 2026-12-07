@@ -76,11 +76,10 @@ function VistaPedido(props) {
     );
   }
 
+  // misma regla que la API: un despacho pasa por Despachado antes de Entregado; un retiro se entrega directo
   const finalizado = ["Entregado", "Cancelado"].includes(pedido.estado);
-  const opcionesEstado = finalizado ? [] : ["Despachado", "Entregado"].filter(
-    (estado) => estado !== pedido.estado &&
-      (estado !== "Despachado" || pedido.entrega.tipo === "despacho"),
-  );
+  const faltaDespachar = pedido.entrega?.tipo !== "retiro" && pedido.estado !== "Despachado";
+  const opcionesEstado = finalizado ? [] : [faltaDespachar ? "Despachado" : "Entregado"];
   const puedeCancelar = esAdministrador(usuario) && pedido.estado === "En preparación";
 
   return (
