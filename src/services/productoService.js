@@ -7,13 +7,13 @@ export async function listarProductos() {
   return respuesta.data.map(productoDesdeRespuesta)
 }
 
-export async function crearProducto(producto) {
-  const respuesta = await api.post('/productos', productoRequestDto(producto))
+export async function crearProducto(producto, nombreCategoria) {
+  const respuesta = await api.post('/productos', productoRequestDto(producto, nombreCategoria))
   return productoDesdeRespuesta(respuesta.data)
 }
 
-export async function modificarProducto(idApi, producto) {
-  const respuesta = await api.put(`/productos/${idApi}`, productoRequestDto(producto))
+export async function modificarProducto(idApi, producto, nombreCategoria) {
+  const respuesta = await api.put(`/productos/${idApi}`, productoRequestDto(producto, nombreCategoria))
   return productoDesdeRespuesta(respuesta.data)
 }
 

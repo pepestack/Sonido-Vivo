@@ -21,7 +21,7 @@ export default function Catalogo() {
   const visibles = filtrarProductos(productosCtx.productos, { texto, categoria: nombre })
 
   let titulo = 'Catálogo de Sonido Vivo'
-  if (nombre) titulo = categoriasCtx.nombreCategoria(nombre)
+  if (nombre && !categoriasCtx.cargando) titulo = categoriasCtx.nombreCategoria(nombre)
   if (texto) titulo = `Resultados para "${texto}"`
   useTituloPagina(titulo)
 
@@ -37,7 +37,7 @@ export default function Catalogo() {
         categorias={categoriasCtx.categorias}
         onCambiarCategoria={cambiarCategoria}
       />
-      <MensajeEstado tipo="error" className="my-4 text-center">{productosCtx.error}</MensajeEstado>
+      <MensajeEstado tipo="error" className="my-4 text-center">{productosCtx.error || categoriasCtx.error}</MensajeEstado>
       {productosCtx.cargando ? (
         <MensajeEstado tipo="neutro" className="my-5 text-center">Cargando productos...</MensajeEstado>
       ) : (

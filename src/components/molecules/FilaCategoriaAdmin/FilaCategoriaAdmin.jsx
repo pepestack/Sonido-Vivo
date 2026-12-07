@@ -1,10 +1,10 @@
 import { AccionesFila } from '../AccionesFila/AccionesFila'
 
-// categoria: { valor, texto, cantidad }
+// categoria: { id, valor, texto, cantidad }
 // solo se puede eliminar si no tiene productos (si no, esos productos quedarían sin categoría)
 export function FilaCategoriaAdmin(props) {
   const categoria = props.categoria
-  const puedeEliminar = categoria.cantidad === 0
+  const puedeEliminar = props.onEliminar && categoria.cantidad === 0
 
   return (
     <tr>
