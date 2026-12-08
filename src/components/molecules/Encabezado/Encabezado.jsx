@@ -6,22 +6,23 @@ import { Titulo } from "../../atoms/Titulo/Titulo";
 
 // Título de página con subtítulo opcional y, a la derecha, un botón o contenido propio (children).
 // onRefrescar agrega antes del botón uno solo con ícono para volver a cargar los datos;
-// refrescando lo deshabilita mientras carga
+// refrescando lo deshabilita mientras carga. Con children, el botón de refrescar queda a su izquierda
 export function Encabezado(props) {
   const claseTitulo = props.claseTitulo ?? "h2 fw-bold mb-0";
+  const refresco = props.onRefrescar && (
+    <Boton
+      variante="success"
+      className={props.textoBoton && !props.children ? "me-2" : ""}
+      onClick={props.onRefrescar}
+      disabled={props.refrescando}
+      etiquetaAccesible="Actualizar"
+    >
+      <Icono icono="bi bi-arrow-clockwise" />
+    </Boton>
+  );
   const botones = (props.onRefrescar || props.textoBoton) && (
     <>
-      {props.onRefrescar && (
-        <Boton
-          variante="success"
-          className={props.textoBoton ? "me-2" : ""}
-          onClick={props.onRefrescar}
-          disabled={props.refrescando}
-          etiquetaAccesible="Actualizar"
-        >
-          <Icono icono="bi bi-arrow-clockwise" />
-        </Boton>
-      )}
+      {refresco}
       {props.textoBoton && (
         <Boton variante="success" onClick={props.onAccion}>
           {props.textoBoton}
@@ -29,7 +30,12 @@ export function Encabezado(props) {
       )}
     </>
   );
-  const derecha = props.children ?? botones;
+  const derecha = props.children && refresco ? (
+    <div className="d-flex align-items-center justify-content-md-end gap-2">
+      {refresco}
+      {props.children}
+    </div>
+  ) : (props.children ?? botones);
 
   return (
     <Row as="header" className="mb-4 align-items-center">

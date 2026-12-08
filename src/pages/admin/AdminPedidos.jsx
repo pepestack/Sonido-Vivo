@@ -21,7 +21,7 @@ const opcionesEstado = [
 export default function AdminPedidos() {
   const navigate = useNavigate();
   const pedidosCtx = usePedidos();
-  const { usuario } = useSesion();
+  const { usuario, verificarSesion } = useSesion();
   const [estado, setEstado] = useState("todos");
   useTituloPagina("Pedidos");
 
@@ -32,12 +32,22 @@ export default function AdminPedidos() {
 
   if (usuario && !puedeGestionarPedidos(usuario)) return <Navigate to="/" replace />;
 
+  function refrescar() {
+    verificarSesion();
+    pedidosCtx.actualizarListado();
+  }
+
   return (
     <PlantillaPrivada>
       <MensajeEstado tipo={pedidosCtx.errorPedidos ? "error" : "neutro"}>
         {pedidosCtx.cargandoPedidos ? "Cargando pedidos…" : pedidosCtx.errorPedidos}
       </MensajeEstado>
-      <Encabezado titulo="Pedidos" subtitulo={`${filtrados.length} pedido(s), del más reciente al más antiguo`}>
+      <Encabezado
+        titulo="Pedidos"
+        subtitulo={`${filtrados.length} pedido(s), del más reciente al más antiguo`}
+        onRefrescar={refrescar}
+        refrescando={pedidosCtx.cargandoPedidos}
+      >
         <SelectorEnLinea
           id="filtro-estado"
           etiqueta="Estado:"

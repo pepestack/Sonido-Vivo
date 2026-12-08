@@ -2,6 +2,7 @@ import { Card, Col, Row, Table } from 'react-bootstrap'
 import { Precio } from '../../atoms/Precio/Precio'
 import { Texto } from '../../atoms/Texto/Texto'
 import { Titulo } from '../../atoms/Titulo/Titulo'
+import { HistorialEstados } from '../../molecules/HistorialEstados/HistorialEstados'
 import { InsigniaEstado } from '../../molecules/InsigniaEstado/InsigniaEstado'
 import { ResumenTotales } from '../../molecules/ResumenTotales/ResumenTotales'
 import { formatoFecha, nombreCompleto, numeroPedido } from '../../../utils/formato'
@@ -35,6 +36,15 @@ export function DetallePedido(props) {
               <>
                 <Texto className="mb-1">Despacho a domicilio</Texto>
                 <Texto className="mb-1">{entrega.direccion}, {entrega.comuna}, {entrega.region}</Texto>
+                {/* el número existe desde que el pedido se despacha */}
+                <Texto className="mb-1">
+                  N.º de seguimiento:{' '}
+                  {pedido.seguimiento ? (
+                    <strong className="font-monospace">{pedido.seguimiento}</strong>
+                  ) : (
+                    <Texto como="span" className="text-muted">se asigna al despachar</Texto>
+                  )}
+                </Texto>
               </>
             )}
             <Texto className="small text-muted mb-0">Pago simulado</Texto>
@@ -61,7 +71,13 @@ export function DetallePedido(props) {
             ))}
           </tbody>
         </Table>
-        <Row>
+        <Row className="g-4">
+          {pedido.historial?.length > 0 && (
+            <Col xs={12} md={6}>
+              <Titulo nivel={nivel + 1} className="h6 text-uppercase text-muted">Seguimiento del pedido</Titulo>
+              <HistorialEstados historial={pedido.historial} />
+            </Col>
+          )}
           <Col xs={12} md={6} className="ms-auto">
             <ResumenTotales subtotal={pedido.subtotal} despacho={pedido.despacho} total={pedido.total} />
           </Col>
