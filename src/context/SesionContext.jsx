@@ -23,7 +23,15 @@ export function SesionProvider(props) {
 
   // devuelve el usuario si la API acepta las credenciales; si no, lanza el error de Axios
   async function iniciarSesion(correo, contrasena) {
-    const datos = await sesionService.iniciarSesion(correo, contrasena)
+    return abrirSesion(await sesionService.iniciarSesion(correo, contrasena))
+  }
+
+  // igual que iniciarSesion, con la credencial del botón de Google (404 si no hay cuenta con ese correo)
+  async function iniciarSesionGoogle(credential) {
+    return abrirSesion(await sesionService.iniciarSesionGoogle(credential))
+  }
+
+  function abrirSesion(datos) {
     const nuevoUsuario = { ...datos.usuario, activo: true }
     cambiarSesion({ token: datos.accessToken, usuario: nuevoUsuario })
     return nuevoUsuario
@@ -63,7 +71,7 @@ export function SesionProvider(props) {
     })
   }
 
-  const valor = { usuario, iniciarSesion, cerrarSesion, verificarSesion, actualizarDatosSesion }
+  const valor = { usuario, iniciarSesion, iniciarSesionGoogle, cerrarSesion, verificarSesion, actualizarDatosSesion }
 
   return <SesionContext.Provider value={valor}>{props.children}</SesionContext.Provider>
 }

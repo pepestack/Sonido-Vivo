@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Col, Row } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { Enlace } from "../components/atoms/Enlace/Enlace";
+import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { Texto } from "../components/atoms/Texto/Texto";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { Encabezado } from "../components/molecules/Encabezado/Encabezado";
@@ -14,7 +15,7 @@ import { useSesion } from "../context/SesionContext";
 import { tiposEntrega } from "../data/pedidos";
 import { comunasDe, regiones } from "../data/ubicaciones";
 import { useTituloPagina } from "../hooks/useTituloPagina";
-import { mensajeErrorPedido } from "../services/pedidoService";
+import { irAWebpay, mensajeErrorPedido } from "../services/pedidoService";
 import { calcularTotales } from "../services/carritoService";
 
 // Con sesión iniciada el formulario parte con los datos del usuario
@@ -38,7 +39,17 @@ export default function CheckoutPage() {
   const [usuarioInicial] = useState(sesion.usuario);
   // el tipo de entrega vive en la página porque cambia el total del resumen
   const [tipoEntrega, setTipoEntrega] = useState("despacho");
+  // pago con Webpay: el pedido ya se creó y el navegador está saliendo hacia Transbank
+  const [redirigiendo, setRedirigiendo] = useState(false);
   useTituloPagina("Finalizar compra");
+
+  if (redirigiendo) {
+    return (
+      <PlantillaPublica>
+        <MensajeEstado tipo="neutro">Redirigiendo a Webpay para completar el pago…</MensajeEstado>
+      </PlantillaPublica>
+    );
+  }
 
   if (carrito.items.length === 0 && !pedidosCtx.comprando) {
     return (
@@ -63,7 +74,12 @@ export default function CheckoutPage() {
 
     try {
       const pedido = await pedidosCtx.confirmarCompra(datos);
-      if (pedido) navigate(`/compra/exito/${pedido.id}`, { replace: true });
+      if (pedido?.pago?.url) {
+        setRedirigiendo(true);
+        irAWebpay(pedido.pago);
+      } else if (pedido) {
+        navigate(`/compra/exito/${pedido.id}`, { replace: true });
+      }
     } catch (error) {
       const estado = error.response?.status;
       const requiereSesion = estado === 401;

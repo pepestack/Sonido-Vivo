@@ -1,5 +1,6 @@
 import { MensajeEstado } from '../../atoms/MensajeEstado/MensajeEstado'
 import { CampoFormulario } from '../../molecules/CampoFormulario/CampoFormulario'
+import { BotonGoogle } from '../../molecules/BotonGoogle/BotonGoogle'
 import { TarjetaAutenticacion } from '../../molecules/TarjetaAutenticacion/TarjetaAutenticacion'
 import { useFormulario } from '../../../hooks/useFormulario'
 import {
@@ -13,6 +14,7 @@ import {
 
 // Organismo: dueño del estado y de los errores. Solo avisa a la página (props.onEnviar) cuando todos los campos son válidos.
 // props.error: mensaje de la API cuando no se pudo iniciar sesión; props.cargando: desactiva el botón mientras responde
+// props.onGoogle(credential) (opcional): muestra "Continuar con Google"; props.onErrorGoogle si Google no entrega la credencial
 export function Login(props) {
   const formulario = useFormulario({ email: '', contrasena: '' })
 
@@ -38,6 +40,7 @@ export function Login(props) {
       onNavegar={props.onNavegar}
       onEnviar={manejarEnvio}
       cargando={props.cargando}
+      alternativa={props.onGoogle && <BotonGoogle onCredencial={props.onGoogle} onError={props.onErrorGoogle} />}
     >
       <CampoFormulario
         id="email"

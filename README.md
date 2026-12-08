@@ -43,18 +43,21 @@ Swagger se abre con la dirección de Lambda, porque Caddy solo reenvía las ruta
 - Catálogo por categorías, ofertas, búsqueda y ficha de producto.
 - Carrito y compra como invitado o con sesión. La API valida el stock al confirmar (`409` si no alcanza) y descuenta el inventario.
 - Despacho a las 16 regiones de Chile o retiro en la tienda de Viña del Mar.
+- Pago simulado con tarjeta o con **Webpay Plus** en el ambiente de integración de Transbank (sin cobros reales). Si el pago se rechaza o se anula, el pedido se cancela y el stock se repone. Datos de prueba: tarjeta VISA `4051 8856 0044 6623`, CVV `123`; RUT `11.111.111-1`, clave `123`.
 - *Mis pedidos*: comprobante con número de seguimiento (se asigna al despachar) e historial de estados.
 - *Mi perfil*: ver y editar los datos propios.
 - Mapa interactivo de la tienda en *Contacto* y *Nosotros*.
 
 **Vendedor** (panel `/admin`)
-- Pedidos: listado con filtro por estado y cambio de estado con confirmación (*Despachado*, *Entregado*).
+- Pedidos: listado con filtro por estado y cambio de estado con confirmación (*Despachado*, *Entregado*). Un pedido con Webpay no avanza hasta que el pago esté aprobado.
 - Inventario y categorías: crear y editar.
 - Stock crítico: productos con stock igual o menor a su nivel crítico, calculado por la API.
 - Reportes de ventas por rango de fechas: totales, pedidos por estado, más vendidos y ventas por día.
 - Perfil propio y acceso a la tienda con *Ver tienda*.
 
 **Administrador**: todo lo del Vendedor, más la gestión de usuarios, eliminar productos y categorías, y cancelar pedidos *En preparación* (el stock se repone).
+
+**Inicio de sesión con Google** (OAuth 2.0 / OpenID Connect): la API verifica el token de Google y abre la sesión de la cuenta con ese correo; si no existe, lleva al registro con nombre, apellido y correo ya completados.
 
 **Sesión y permisos**: el token JWT se guarda en `localStorage`, por lo que la sesión se conserva al recargar. Las rutas del panel se protegen por rol y la API vuelve a validar cada permiso; si responde `401`, la sesión se cierra.
 
@@ -95,7 +98,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Para elegir la API, copie `.env.example` a `.env` y defina `VITE_API_URL` (terminada en `/api/v1`, sin `/` al final). Sin `.env` se usa `http://localhost:3000/api/v1`, la API local del [backend](https://github.com/pepestack/Sonido-Vivo-Backend). Vite solo lee `.env` al iniciar.
+Para elegir la API, copie `.env.example` a `.env` y defina `VITE_API_URL` (terminada en `/api/v1`, sin `/` al final). Sin `.env` se usa `http://localhost:3000/api/v1`, la API local del [backend](https://github.com/pepestack/Sonido-Vivo-Backend). Para mostrar *Continuar con Google*, defina `VITE_GOOGLE_CLIENT_ID` con el ID de cliente OAuth de Google Cloud (el mismo que `GOOGLE_CLIENT_ID` en la API) y agregue `http://localhost:5173` como origen autorizado; sin él, el botón no aparece. Vite solo lee `.env` al iniciar.
 
 La API solo acepta los orígenes de su variable `CORS_ORIGIN`: agregue la dirección exacta de la página (por ejemplo `http://localhost:5173`).
 
@@ -149,6 +152,8 @@ El resumen de la última medición está en [docs/reporte-de-cobertura.html](doc
    ```
 
 3. Aplicar: `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
+
+Google solo acepta orígenes `localhost` o HTTPS: para usar *Continuar con Google* en el servidor, sirva la página con un dominio (Caddy obtiene el certificado solo) y agréguelo como origen autorizado. Para Webpay, la API necesita `FRONTEND_URL` y una `API_URL` completa.
 
 ## Bitácora
 

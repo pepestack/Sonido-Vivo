@@ -44,7 +44,8 @@ export function PedidosProvider(props) {
     try {
       const pedido = await pedidoService.crearPedido(items, datos)
       setComprobante({ usuario, pedido })
-      vaciarCarrito()
+      // con Webpay el carrito se conserva hasta que el pago se aprueba (lo vacía la página de resultado)
+      if (!pedido.pago?.url) vaciarCarrito()
       void recargar()
       if (usuario) actualizarListado()
       return pedido

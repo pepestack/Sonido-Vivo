@@ -155,8 +155,10 @@ export function validarCvv(valor) {
 
 // Reglas del checkout. Con retiro en tienda no se pide dirección.
 // El correo puede ser de cualquier dominio: quien compra no necesita cuenta
+// metodoPago 'webpay': la tarjeta se ingresa en la página de Transbank, aquí no se valida
 export function validarCheckout(valores) {
   const conDespacho = valores.tipoEntrega !== 'retiro'
+  const conTarjeta = valores.metodoPago !== 'webpay'
   return {
     nombre: validarObligatorio(valores.nombre, 'El nombre es requerido') || validarLargoMaximo(valores.nombre, 50),
     apellido: validarObligatorio(valores.apellido, 'El apellido es requerido') || validarLargoMaximo(valores.apellido, 100),
@@ -170,9 +172,9 @@ export function validarCheckout(valores) {
     direccion: conDespacho
       ? validarObligatorio(valores.direccion, 'La dirección es requerida') || validarLargoMaximo(valores.direccion, 300)
       : '',
-    numeroTarjeta: validarTarjeta(valores.numeroTarjeta),
-    vencimiento: validarVencimiento(valores.vencimiento),
-    cvv: validarCvv(valores.cvv),
+    numeroTarjeta: conTarjeta ? validarTarjeta(valores.numeroTarjeta) : '',
+    vencimiento: conTarjeta ? validarVencimiento(valores.vencimiento) : '',
+    cvv: conTarjeta ? validarCvv(valores.cvv) : '',
   }
 }
 

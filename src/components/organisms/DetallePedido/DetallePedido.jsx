@@ -1,10 +1,12 @@
 import { Card, Col, Row, Table } from 'react-bootstrap'
+import { Insignia } from '../../atoms/Insignia/Insignia'
 import { Precio } from '../../atoms/Precio/Precio'
 import { Texto } from '../../atoms/Texto/Texto'
 import { Titulo } from '../../atoms/Titulo/Titulo'
 import { HistorialEstados } from '../../molecules/HistorialEstados/HistorialEstados'
 import { InsigniaEstado } from '../../molecules/InsigniaEstado/InsigniaEstado'
 import { ResumenTotales } from '../../molecules/ResumenTotales/ResumenTotales'
+import { estadosPago, nombresMetodoPago } from '../../../data/pedidos'
 import { formatoFecha, nombreCompleto, numeroPedido } from '../../../utils/formato'
 
 // Comprobante (boleta) de un pedido: lo usan la compra exitosa, "Mis pedidos" y el panel de administración
@@ -13,6 +15,8 @@ export function DetallePedido(props) {
   const pedido = props.pedido
   const entrega = pedido.entrega
   const nivel = props.nivelTitulo ?? 2
+  const pago = pedido.pago ?? {}
+  const estadoPago = estadosPago[pago.estado]
 
   return (
     <Card as="article" className="shadow-sm border-0">
@@ -47,7 +51,11 @@ export function DetallePedido(props) {
                 </Texto>
               </>
             )}
-            <Texto className="small text-muted mb-0">Pago simulado</Texto>
+            {/* pedidos sin datos de pago (respuestas antiguas): se mostraban como pago simulado */}
+            <Texto className="small text-muted mb-0 d-flex align-items-center gap-2">
+              {nombresMetodoPago[pago.metodo] ?? 'Pago simulado'}
+              {estadoPago && <Insignia color={estadoPago.variante}>{estadoPago.texto}</Insignia>}
+            </Texto>
           </Col>
         </Row>
 

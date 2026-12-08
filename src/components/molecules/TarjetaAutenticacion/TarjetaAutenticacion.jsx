@@ -6,6 +6,7 @@ import { Titulo } from '../../atoms/Titulo/Titulo'
 
 // Molécula: marco común de login y registro.
 // Los campos llegan como children; el estado y la validación quedan en cada organismo.
+// props.alternativa (opcional): otra forma de entrar, bajo el formulario (ej. el botón de Google)
 export function TarjetaAutenticacion(props) {
   return (
     <Card className="shadow-sm mt-4">
@@ -21,6 +22,7 @@ export function TarjetaAutenticacion(props) {
             </Boton>
           </div>
         </Form>
+        {props.alternativa}
         <div className="text-center mt-3">
           <Texto className="mb-0">
             {props.pregunta}{' '}
