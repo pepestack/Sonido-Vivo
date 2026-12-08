@@ -9,7 +9,6 @@
   <img src="https://img.shields.io/badge/React-Bootstrap-7952B3?logo=bootstrap&logoColor=fff" alt="Bootstrap">
 </p>
 
-
 <p align="center">Proyecto semestral para Desarrollo Fullstack II</p>
 
 <hr>
@@ -18,226 +17,138 @@
 
 ## Descripción
 
-**Sonido Vivo** es un sistema web integral diseñado para modernizar las operaciones de la **ficticia** tienda de instrumentos musicales y equipos de sonido ubicados en Viña del Mar, Región de Valparaíso. El propósito del proyecto es aplicar los conocimientos de la asignatura, que tiene como núcleo usar React y sus librerias, como solución para centralizar y agilizar las operaciones de la tienda en una aplicación.
+**Sonido Vivo** es la tienda online de una tienda **ficticia** de instrumentos musicales y equipos de sonido de Viña del Mar. Este repositorio es el frontend (React + Vite); los datos vienen de la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express, PostgreSQL, AWS Lambda y RDS).
 
-### Integrantes (Grupo 1):
+### Integrantes (Grupo 1)
 - José Calderón (jv.calderon@duocuc.cl)
 - Sebastian Navarro (seba.navarro@duocuc.cl)
 - Sebastian Apablaza (se.apablazap@duocuc.cl)
 
-## Tabla de Contenidos
-- [Direcciones públicas](#direcciones-públicas)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Ejecución](#ejecución)
-- [Conexión con la API](#conexión-con-la-api)
-- [Despliegue con Caddy](#despliegue-con-caddy)
-- [Pruebas unitarias](#pruebas-unitarias)
-- [Material Complementario](#material-complementario)
-
-## Direcciones públicas
+## Enlaces
 
 | Recurso | Dirección |
 |---|---|
 | Página web (EC2 + Caddy) | `http://<ip-publica-ec2>` |
 | API (AWS Lambda) | `https://<url-id>.lambda-url.<region>.on.aws/api/v1` |
 | Swagger UI | `https://<url-id>.lambda-url.<region>.on.aws/api-docs` |
+| Repositorio del backend | [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) |
+| Documentación (ERS, manual de usuario, cobertura) | [Carpeta de Google Drive](https://drive.google.com/drive/folders/1EJjJFc3k6ODmLO0U0dgBItvyFLxsx0sy?usp=sharing) |
+| Video de presentación | **[PENDIENTE: enlace al video]** |
 
 Swagger se abre con la dirección de Lambda, porque Caddy solo reenvía las rutas `/api/`.
 
-## Estructura del proyecto
+## Funcionalidades
 
-El sistema seguirá el patrón de diseño **Atomic Design**, que modulariza cada elemento de la aplicación jerarquicamente, para facilitar la reutilización y escalamiento del proyecto.
+**Público y Cliente**
+- Catálogo por categorías, ofertas, búsqueda y ficha de producto.
+- Carrito y compra como invitado o con sesión. La API valida el stock al confirmar (`409` si no alcanza) y descuenta el inventario.
+- Despacho a las 16 regiones de Chile o retiro en la tienda de Viña del Mar.
+- *Mis pedidos*: comprobante con número de seguimiento (se asigna al despachar) e historial de estados.
+- *Mi perfil*: ver y editar los datos propios.
+- Mapa interactivo de la tienda en *Contacto* y *Nosotros*.
+
+**Vendedor** (panel `/admin`)
+- Pedidos: listado con filtro por estado y cambio de estado con confirmación (*Despachado*, *Entregado*).
+- Inventario y categorías: crear y editar.
+- Stock crítico: productos con stock igual o menor a su nivel crítico, calculado por la API.
+- Reportes de ventas por rango de fechas: totales, pedidos por estado, más vendidos y ventas por día.
+- Perfil propio y acceso a la tienda con *Ver tienda*.
+
+**Administrador**: todo lo del Vendedor, más la gestión de usuarios, eliminar productos y categorías, y cancelar pedidos *En preparación* (el stock se repone).
+
+**Sesión y permisos**: el token JWT se guarda en `localStorage`, por lo que la sesión se conserva al recargar. Las rutas del panel se protegen por rol y la API vuelve a validar cada permiso; si responde `401`, la sesión se cierra.
+
+## Arquitectura
+
+Los componentes siguen **Atomic Design** (átomos, moléculas, organismos y plantillas) y las páginas solo los combinan. Las llamadas a la API pasan por servicios centralizados con **Axios**.
 
 ```
 src/
-├── components/
-│   ├── atoms/
-│   ├── molecules/
-│   ├── organisms/
-│   └── templates/
-├── pages/
-├── data/
-├── dto/
-├── services/
-├── context/
-├── hooks/
-└── utils/
+├── components/   atoms · molecules · organisms · templates
+├── pages/        páginas públicas y del panel (pages/admin)
+├── context/      sesión, carrito, productos, categorías y pedidos
+├── services/     una función por operación de la API
+├── dto/          adaptan los datos entre la API y la interfaz
+├── hooks/        lógica reutilizable (formularios, consultas, título)
+├── data/         datos fijos (regiones, navegación, tienda)
+└── utils/        formato, validaciones, roles y rutas
 ```
+
+| Pieza | Dónde |
+|---|---|
+| Instancia de Axios (dirección base, token `Bearer`, cierre de sesión en `401`) | `src/services/api.js` |
+| Servicios | `sesionService`, `usuarioService`, `productoService`, `categoriaService`, `pedidoService`, `reporteService` |
+| DTO | `src/dto/usuario.dto.js`, `producto.dto.js`, `categoria.dto.js` |
+| Estado compartido | `src/context/` (`SesionContext`, `ProductosContext`, `CategoriasContext`, `PedidosContext`, `CarritoContext`) |
+| Mensajes de error de la API | `src/services/errores.js` |
+
+El carrito y los mensajes de contacto se guardan en `localStorage`; todo lo demás se lee y se escribe en la API.
 
 ## Ejecución
 
-Para ejecutar el sistema debe tener instalado Node y npm en su equipo, puede usar nvm o descargarlo de un proveedor confiable.
-
-Luego clone el repositorio con `git clone`, entre al directorio de Sonido-Vivo y ejecute `npm install`
-
-Una vez instaladas las dependencias ejecute `npm run dev`
-
-Ya iniciado, Vite mostrará en la terminal la dirección local donde se encuentra disponible la aplicación. Por defecto, puede accederse desde:
-
-`http://localhost:5173`
-
-Para detener el servidor de desarrollo, presione:
-
-`Ctrl + C`
-
-## Conexión con la API
-
-El inicio de sesión, el registro, la gestión de usuarios, el catálogo de productos (tienda y panel), las categorías y los pedidos (checkout, mis pedidos y panel) usan la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express y PostgreSQL, desplegada en AWS Lambda y RDS). Las solicitudes se hacen con **Axios**.
-
-### Configuración
-
-1. Copie `.env.example` a `.env` en la raíz del proyecto.
-2. En `VITE_API_URL` escriba la dirección de la API, terminada en `/api/v1` y sin `/` al final:
-
-   ```
-   VITE_API_URL=https://<url-id>.lambda-url.<region>.on.aws/api/v1
-   ```
-
-3. Reinicie `npm run dev`. Vite solo lee `.env` al iniciar.
-
-Si `.env` no existe, la aplicación usa una API local en `http://localhost:3000/api/v1`, como la que levanta `npm start` en el repositorio del backend. El archivo `.env` no se sube al estar en .gitignore.
-
-### CORS
-
-La API solo responde a los orígenes de su variable `CORS_ORIGIN`. Debe incluir la dirección exacta de la página, con protocolo y puerto, por ejemplo `http://localhost:5173`. Para varios orígenes, sepárelos con comas. Configure CORS solo en la API (Express) y no en la Function URL de Lambda: si ambos lo agregan, el navegador rechaza la respuesta al duplicarse.
-
-Esto aplica al desarrollo local. En el servidor la página llama a la API a través de Caddy, en el mismo origen, por lo que no hace falta agregar su IP (ver [Despliegue con Caddy](#despliegue-con-caddy)).
-
-### Organización del código
-
-| Pieza | Dónde | Qué hace |
-|---|---|---|
-| Instancia de Axios | `src/services/api.js` | Dirección base, tiempo máximo y token `Bearer` de la sesión |
-| Services | `src/services/sesionService.js`, `src/services/usuarioService.js`, `src/services/productoService.js`, `src/services/categoriaService.js`, `src/services/pedidoService.js` | Una función por operación de la API |
-| DTO | `src/dto/usuario.dto.js`, `src/dto/producto.dto.js`, `src/dto/categoria.dto.js` | Arma el cuerpo que exige la API y adapta sus respuestas |
-| Estado del catálogo | `src/context/ProductosContext.jsx` | Carga los productos al iniciar y expone `cargando`, `error` y las operaciones del CRUD |
-| Estado de las categorías | `src/context/CategoriasContext.jsx` | Carga las categorías al iniciar y expone `cargando`, `error` y las operaciones del CRUD |
-| Estado de los pedidos | `src/context/PedidosContext.jsx` | Pide los pedidos a la API: el Cliente recibe solo los suyos y el personal, todos |
-| Sesión | `src/context/SesionContext.jsx` | Guarda `{ token, usuario }` en `localStorage`; al recibir un `401` con el token actual, cierra la sesión |
-| Errores | `src/services/errores.js` | Convierte los errores de Axios en mensajes para la pantalla |
-
-### Qué sigue siendo local
-
-- **Carrito**: se guarda en `localStorage`. Al confirmar la compra, la API valida el stock (`409` si no alcanza), descuenta el inventario y registra el pedido.
-- **Stock crítico y galería**: la API no los guarda (corresponden al examen final). `src/dto/producto.dto.js` los completa con los datos locales del mismo código (`src/data/listaProductos.js`), junto con la imagen cuando la API no trae una. El precio de oferta sí viene de la API (`precioPromocional`).
-- **Mensajes de contacto**: se guardan en `localStorage`.
-
-En la tienda y en el panel, los productos se identifican por su código (`/producto/GA001`), igual que antes. El id numérico que usa la API se guarda en `idApi` y solo se usa para modificar y eliminar.
-
-La dirección de una categoría (`/categoria/baterias`) se arma con su nombre. Al renombrarla, sus productos se mantienen, porque en la base de datos apuntan al id de la categoría, pero su dirección cambia y los enlaces antiguos dejan de funcionar.
-
-## Despliegue con Caddy
-
-En el servidor (o cualquier máquina virtual Linux; nosotros probamos en una instancia EC2 con Ubuntu), [Caddy](https://caddyserver.com) entrega los archivos de `npm run build` y además reenvía las solicitudes `/api/` a la API en Lambda. Así el navegador llama a la misma dirección de la página y no hay CORS que configurar, aunque cambie la IP pública del servidor.
-
-La configuración va en `/etc/caddy/Caddyfile` y el servicio corre con el usuario `caddy`. Para instalarlo en Debian o Ubuntu desde el repositorio oficial:
+Requisitos: Node.js 24 o superior y npm 11 o superior.
 
 ```bash
-sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https curl
-curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
-sudo apt update
-sudo apt install caddy
-```
-
-### 1. Compilar
-
-Vite escribe `VITE_API_URL` dentro de los archivos al compilar: el `.env` solo se necesita en la máquina donde se ejecuta `npm run build`. En el servidor use una ruta relativa, que Caddy reenvía:
-
-```
-VITE_API_URL=/api/v1
-```
-
-```bash
-git pull
+git clone https://github.com/pepestack/Sonido-Vivo.git
+cd Sonido-Vivo
 npm install
-npm run build
-sudo mkdir -p /var/www/sonidovivo
-sudo rm -rf /var/www/sonidovivo/*
-sudo cp -r dist/* /var/www/sonidovivo/
+npm run dev        # http://localhost:5173
 ```
 
-Se copia a `/var/www` porque Caddy (usuario `caddy`) no puede leer `/home/ubuntu`. Repita la copia después de cada compilación.
+Para elegir la API, copie `.env.example` a `.env` y defina `VITE_API_URL` (terminada en `/api/v1`, sin `/` al final). Sin `.env` se usa `http://localhost:3000/api/v1`, la API local del [backend](https://github.com/pepestack/Sonido-Vivo-Backend). Vite solo lee `.env` al iniciar.
 
-### 2. Configurar Caddy
+La API solo acepta los orígenes de su variable `CORS_ORIGIN`: agregue la dirección exacta de la página (por ejemplo `http://localhost:5173`).
 
-Reemplace el contenido de `/etc/caddy/Caddyfile` por:
+## Pruebas
 
-```caddy
-:80 {
-    root * /var/www/sonidovivo
-    encode gzip
-
-    # /api/... se reenvía a la API en Lambda: para el navegador es el mismo origen, sin CORS
-    handle /api/* {
-        reverse_proxy https://<url-id>.lambda-url.<region>.on.aws {
-            header_up Host {upstream_hostport}
-            header_up -Origin
-        }
-    }
-
-    # React Router: cualquier ruta (/admin/usuarios, /catalogo...) carga index.html
-    handle {
-        # los archivos con hash pueden guardarse en caché mucho tiempo
-        @assets path /assets/*
-        header @assets Cache-Control "public, max-age=31536000, immutable"
-
-        try_files {path} /index.html
-        file_server
-    }
-}
-```
-
-Escriba el host de Lambda sin `/` final ni ruta: Caddy reenvía la ruta completa (`/api/v1/...`) tal como llega. Para validar y aplicar los cambios:
-
-```bash
-sudo caddy validate --config /etc/caddy/Caddyfile
-sudo systemctl reload caddy
-```
-
-Si el servidor tiene un dominio apuntando a su IP, puede escribirlo en lugar de `:80` (por ejemplo `sonidovivo.cl {`) y Caddy obtendrá y renovará el certificado HTTPS por sí solo.
-
-### 3. Comprobar
-
-```bash
-curl -i -X POST http://localhost/api/v1/auth/login -H "Content-Type: application/json" -d '{"correo":"x@x.cl","contrasena":"x"}'
-```
-
-| Respuesta | Significado |
-|---|---|
-| `401` o `400` con JSON | Identifica que las credenciales son inválidas, o sea el reenvío funciona |
-| `405` sin JSON | Caddy no está usando el bloque `/api/*` y respondió con los archivos estáticos: revise `/etc/caddy/Caddyfile` y `sudo systemctl status caddy` |
-| `502` o `504` | Caddy no llega a Lambda: revise el host y `sudo journalctl -u caddy -n 50` |
-
-En el navegador, la pestaña Red (XHR) debe mostrar `http://<ip-del-servidor>/api/v1/auth/login`.
-
-## Pruebas unitarias
-
-El proyecto usa **Vitest** y **React Testing Library**. Las pruebas están junto al código que prueban (archivos `*.test.js` y `*.test.jsx` dentro de `src/`).
-
-Con las dependencias instaladas (`npm install`), puede ejecutar:
+Las pruebas usan **Vitest** y **React Testing Library** y están junto al código que prueban (`*.test.js` y `*.test.jsx` dentro de `src/`).
 
 | Comando | Qué hace |
 |---|---|
-| `npm test` | Ejecuta las pruebas en modo observador (se repiten al guardar cambios) |
-| `npm run test:run` | Ejecuta todas las pruebas una sola vez y muestra el resultado |
-| `npm run test:cov` | Ejecuta las pruebas y genera el reporte de cobertura |
+| `npm test` | Ejecuta las pruebas en modo observador |
+| `npm run test:run` | Ejecuta todas las pruebas una vez |
+| `npm run test:cov` | Ejecuta las pruebas con reporte de cobertura (terminal y `coverage/index.html`) |
 
-El reporte de cobertura se muestra en la terminal y además se genera en `coverage/index.html`, que puede abrir en el navegador. El resumen de la última medición está en [docs/reporte-de-cobertura.html](docs/reporte-de-cobertura.html).
+El resumen de la última medición está en [docs/reporte-de-cobertura.html](docs/reporte-de-cobertura.html).
 
-> **Nota:** la prueba `FormularioProducto.test.jsx` falla a propósito, para analizarla en la presentación. Como hay una prueba en rojo, Vitest no genera el reporte de cobertura por defecto. Para obtenerlo de todas formas, ejecute:
->
-> `npm run test:cov -- --coverage.reportOnFailure`
+## Despliegue (EC2 + Caddy)
 
-### Requisitos
-- Node.js 24.x o superior
-- npm 11.x o superior
-- Navegador web moderno (Chrome, Firefox, Edge, etc.)
+[Caddy](https://caddyserver.com/docs/install) entrega la compilación y reenvía `/api/` a Lambda, así la página y la API comparten origen y no hace falta CORS.
 
+1. Compilar con `VITE_API_URL=/api/v1` en `.env` y copiar a una carpeta que Caddy pueda leer:
 
-## Material Complementario
+   ```bash
+   npm install && npm run build
+   sudo mkdir -p /var/www/sonidovivo
+   sudo rm -rf /var/www/sonidovivo/*
+   sudo cp -r dist/* /var/www/sonidovivo/
+   ```
 
-[Carpeta de Google Drive con documentación (ERS y otros)](https://drive.google.com/drive/folders/1EJjJFc3k6ODmLO0U0dgBItvyFLxsx0sy?usp=sharing)
+2. Configurar `/etc/caddy/Caddyfile` (host de Lambda sin ruta ni `/` final):
+
+   ```caddy
+   :80 {
+       root * /var/www/sonidovivo
+       encode gzip
+
+       handle /api/* {
+           reverse_proxy https://<url-id>.lambda-url.<region>.on.aws {
+               header_up Host {upstream_hostport}
+               header_up -Origin
+           }
+       }
+
+       # React Router: cualquier ruta carga index.html
+       handle {
+           @assets path /assets/*
+           header @assets Cache-Control "public, max-age=31536000, immutable"
+           try_files {path} /index.html
+           file_server
+       }
+   }
+   ```
+
+3. Aplicar: `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
 
 ## Bitácora
 
