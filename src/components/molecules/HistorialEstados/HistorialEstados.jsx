@@ -9,12 +9,13 @@ export function HistorialEstados(props) {
   const historial = props.historial ?? []
 
   return (
-    <ListGroup as="ol" variant="flush" className={props.className ?? ''}>
+    // lista con borde: cada estado queda delimitado, también cuando hay uno solo
+    <ListGroup as="ol" className={props.className ?? ''}>
       {historial.map((cambio, indice) => (
         <ListGroup.Item
           as="li"
           key={`${cambio.estado}-${cambio.fecha}`}
-          className="d-flex flex-wrap justify-content-between align-items-center gap-2 px-0"
+          className="d-flex flex-wrap justify-content-between align-items-center gap-2"
           aria-current={indice === historial.length - 1 ? 'step' : undefined}
         >
           <InsigniaEstado estado={cambio.estado} className="px-3 py-2" />
