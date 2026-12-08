@@ -9,6 +9,7 @@ import OfertasPage from "./pages/OfertasPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import CompraExitosaPage from "./pages/CompraExitosaPage";
 import CompraErrorPage from "./pages/CompraErrorPage";
+import PagoResultadoPage from "./pages/PagoResultadoPage";
 import MisPedidosPage from "./pages/MisPedidosPage";
 import MiPedidoPage from "./pages/MiPedidoPage";
 import AdminHome from "./pages/admin/AdminHome";
@@ -62,6 +63,7 @@ export default function App() {
                   <Route path="/checkout" element={<CheckoutPage />} />
                   <Route path="/compra/exito/:id" element={<CompraExitosaPage />} />
                   <Route path="/compra/error" element={<CompraErrorPage />} />
+                  <Route path="/pago/resultado" element={<PagoResultadoPage />} />
                   <Route path="/mis-pedidos" element={<MisPedidosPage />} />
                   <Route path="/mis-pedidos/:id" element={<MiPedidoPage />} />
                   <Route path="/contacto" element={<ContactoPage />} />

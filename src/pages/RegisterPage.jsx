@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { PlantillaPublica } from '../components/templates/PlantillaPublica/PlantillaPublica'
 import { Register } from '../components/organisms/Register/Register'
 import { comunasDe, regiones } from '../data/ubicaciones'
@@ -11,6 +11,8 @@ import { registrar } from '../services/sesionService'
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  // datos que entrega Google cuando alguien entra con una cuenta que aún no existe aquí
+  const datosGoogle = useLocation().state?.datosGoogle
   const [error, setError] = useState('')
   const [erroresServidor, setErroresServidor] = useState(null)
   const [cargando, setCargando] = useState(false)
@@ -38,6 +40,8 @@ export default function RegisterPage() {
           <Register
             regiones={regiones}
             comunasDe={comunasDe}
+            valoresIniciales={datosGoogle}
+            aviso={datosGoogle && 'No encontramos una cuenta con tu correo de Google: completa tus datos para registrarte.'}
             onEnviar={registrarUsuario}
             onNavegar={navigate}
             error={error}

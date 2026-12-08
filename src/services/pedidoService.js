@@ -2,17 +2,33 @@ import { ESTADOS_PEDIDO } from '../data/pedidos'
 import { api } from './api'
 import { obtenerMensajeError } from './errores'
 
-export async function crearPedido(items, { cliente, entrega }) {
+// metodoPago 'webpay': la respuesta trae pago.url y pago.token para ir a la página de Transbank
+export async function crearPedido(items, { cliente, entrega, metodoPago = 'simulado' }) {
   const respuesta = await api.post('/pedidos', {
     items: items.map(({ id, cantidad }) => ({ codigo: id, cantidad })),
     cliente,
     entrega,
-    pagoSimulado: 'aprobado',
+    // la API usa el pago simulado por defecto: ese pedido se envía igual que antes
+    ...(metodoPago === 'webpay' ? { metodoPago } : { pagoSimulado: 'aprobado' }),
   })
   if (respuesta.status !== 201) {
     throw new Error('La API no confirmó el registro del pedido.')
   }
   return respuesta.data
+}
+
+// Transbank exige llegar a su página con un POST de formulario que lleve el token (token_ws)
+export function irAWebpay({ url, token }) {
+  const formulario = document.createElement('form')
+  formulario.method = 'POST'
+  formulario.action = url
+  const campo = document.createElement('input')
+  campo.type = 'hidden'
+  campo.name = 'token_ws'
+  campo.value = token
+  formulario.appendChild(campo)
+  document.body.appendChild(formulario)
+  formulario.submit()
 }
 
 export async function listarPedidos(signal) {
