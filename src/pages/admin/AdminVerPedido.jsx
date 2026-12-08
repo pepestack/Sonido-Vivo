@@ -14,6 +14,28 @@ import { useTituloPagina } from "../../hooks/useTituloPagina";
 import { actualizarEstado, cancelarPedido, mensajeErrorPedido, obtenerPedido } from "../../services/pedidoService";
 import { esAdministrador, puedeGestionarPedidos } from "../../utils/roles";
 
+// textos del modal según la acción: cada cambio de estado es definitivo, por eso se confirma antes
+const CONFIRMACIONES = {
+  cancelar: {
+    titulo: "Cancelar pedido",
+    mensaje: "¿Quieres cancelar este pedido? El stock de sus productos vuelve al inventario.",
+    textoConfirmar: "Sí, cancelar pedido",
+    variante: "danger",
+  },
+  Despachado: {
+    titulo: "Marcar como despachado",
+    mensaje: "¿Confirmas que este pedido fue despachado? Se generará su número de seguimiento y el cliente verá el cambio. Esta acción no se puede deshacer.",
+    textoConfirmar: "Marcar como despachado",
+    variante: "success",
+  },
+  Entregado: {
+    titulo: "Marcar como entregado",
+    mensaje: "¿Confirmas que el cliente recibió este pedido? El pedido quedará finalizado y ya no se podrá cambiar su estado.",
+    textoConfirmar: "Marcar como entregado",
+    variante: "success",
+  },
+};
+
 export default function AdminVerPedido() {
   const { id } = useParams();
   return <VistaPedido key={id} id={id} />;
@@ -27,6 +49,8 @@ function VistaPedido(props) {
   const { pedido, cargando, error, guardarPedido } = useDetallePedido(props.id, true);
   const [guardando, setGuardando] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
+  // acción que espera confirmación (clave de CONFIRMACIONES); se conserva al cerrar el modal para que el texto no cambie durante la animación
+  const [porConfirmar, setPorConfirmar] = useState("cancelar");
   const [errorAccion, setErrorAccion] = useState("");
   const enCurso = useRef(false);
   useTituloPagina("Comprobante del pedido");
@@ -49,6 +73,12 @@ function VistaPedido(props) {
         guardarPedido({ ...pedido, estado: "Cancelado" });
         actualizarListado();
         void recargar();
+        // el DELETE responde sin cuerpo: se vuelve a pedir para que el historial muestre la cancelación
+        try {
+          guardarPedido(await obtenerPedido(pedido.id));
+        } catch {
+          // queda el estado "Cancelado" puesto arriba; el historial se completa al recargar
+        }
       }
     } catch (error) {
       setErrorAccion(mensajeErrorPedido(error));
@@ -64,6 +94,11 @@ function VistaPedido(props) {
       enCurso.current = false;
       setGuardando(false);
     }
+  }
+
+  function pedirConfirmacion(accion) {
+    setPorConfirmar(accion);
+    setConfirmando(true);
   }
 
   if (!pedido) {
@@ -92,8 +127,8 @@ function VistaPedido(props) {
           <GestionPedido
             estado={pedido.estado}
             opcionesEstado={[pedido.estado, ...opcionesEstado].map((estado) => ({ valor: estado, texto: estado }))}
-            onCambiarEstado={opcionesEstado.length ? gestionar : undefined}
-            onCancelarPedido={puedeCancelar ? () => setConfirmando(true) : undefined}
+            onCambiarEstado={opcionesEstado.length ? pedirConfirmacion : undefined}
+            onCancelarPedido={puedeCancelar ? () => pedirConfirmacion("cancelar") : undefined}
             guardando={guardando}
             error={errorAccion}
             onVerCliente={esAdministrador(usuario) && pedido.usuarioId
@@ -106,11 +141,9 @@ function VistaPedido(props) {
       </Row>
       <ModalConfirmacion
         visible={confirmando}
-        titulo="Cancelar pedido"
-        mensaje="¿Quieres cancelar este pedido?"
-        textoConfirmar="Cancelar pedido"
-        variante="danger"
-        onConfirmar={() => gestionar()}
+        {...CONFIRMACIONES[porConfirmar]}
+        textoCancelar="Volver"
+        onConfirmar={() => gestionar(porConfirmar === "cancelar" ? undefined : porConfirmar)}
         onCancelar={() => setConfirmando(false)}
       />
     </PlantillaPrivada>

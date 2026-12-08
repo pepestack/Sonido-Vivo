@@ -38,7 +38,8 @@ import AdminEditarCategoria from "./pages/admin/AdminEditarCategoria";
 import AdminPedidos from "./pages/admin/AdminPedidos";
 import AdminVerPedido from "./pages/admin/AdminVerPedido";
 import AdminReportes from "./pages/admin/AdminReportes";
-import AdminPerfil from "./pages/admin/AdminPerfil";
+import PerfilPage from "./pages/PerfilPage";
+import EditarPerfilPage from "./pages/EditarPerfilPage";
 
 export default function App() {
   return (
@@ -67,6 +68,8 @@ export default function App() {
                   <Route path="/nosotros" element={<NosotrosPage />} />
                   <Route path="/blog" element={<BlogPage />} />
                   <Route path="/blog/:id" element={<DetalleBlogPage />} />
+                  <Route path="/perfil" element={<PerfilPage />} />
+                  <Route path="/perfil/editar" element={<EditarPerfilPage />} />
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/registro" element={<RegisterPage />} />
 
@@ -83,7 +86,8 @@ export default function App() {
                   <Route path="/admin/pedidos" element={<AdminPedidos />} />
                   <Route path="/admin/pedidos/:id" element={<AdminVerPedido />} />
                   <Route path="/admin/reportes" element={<AdminReportes />} />
-                  <Route path="/admin/perfil" element={<AdminPerfil />} />
+                  <Route path="/admin/perfil" element={<PerfilPage panel />} />
+                  <Route path="/admin/perfil/editar" element={<EditarPerfilPage panel />} />
                   <Route path="/admin/usuarios" element={<RutaSoloAdministrador><AdminUsuarios /></RutaSoloAdministrador>} />
                   <Route path="/admin/usuarios/:id" element={<RutaSoloAdministrador><VerUsuario /></RutaSoloAdministrador>} />
                   <Route path="/admin/usuarios/nuevo" element={<RutaSoloAdministrador><AdminNuevoUsuario /></RutaSoloAdministrador>} />

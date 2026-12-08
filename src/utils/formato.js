@@ -38,6 +38,12 @@ export function formatoFecha(iso) {
   return new Date(iso).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' })
 }
 
+// "2026-12-08" -> "08-12-2026". Es un día sin hora: se arma desde el texto para que la zona horaria no lo corra
+export function formatoDia(fecha) {
+  const [anio, mes, dia] = String(fecha).split('-')
+  return `${dia}-${mes}-${anio}`
+}
+
 export function nombreCompleto(usuario) {
   return `${usuario.nombre} ${usuario.apellido}`.trim()
 }

@@ -10,13 +10,12 @@ describe('FormularioProducto', () => {
     URL.createObjectURL = vi.fn(() => 'blob:vista-previa')
   })
 
-  it('muestra un error y no guarda si la imagen no existe en public/images/productos', async () => {
+  it('exige marca y modelo y no guarda mientras falten', async () => {
     const user = userEvent.setup()
     const onEnviar = vi.fn()
     render(
       <FormularioProducto
         categorias={categorias}
-        imagenesDisponibles={['guitarra-ac-f310.jpg', 'mic-d-sm58.jpg']}
         onEnviar={onEnviar}
         onCancelar={() => {}}
       />,
@@ -27,10 +26,11 @@ describe('FormularioProducto', () => {
     await user.type(screen.getByLabelText(/^Precio \(Cifra\)/), '100000')
     await user.type(screen.getByLabelText(/^Stock\*?$/), '5')
     await user.selectOptions(screen.getByLabelText(/Categoría/), categorias[0].valor)
-    await user.upload(screen.getByLabelText(/Subir Imagen/), new File([''], 'foto-que-no-existe.jpg', { type: 'image/jpeg' }))
+    await user.upload(screen.getByLabelText(/Subir Imagen/), new File([''], 'guitarra.jpg', { type: 'image/jpeg' }))
     await user.click(screen.getByRole('button', { name: /guardar producto/i }))
 
-    expect(screen.getByText('La imagen no existe en public/images/productos')).toBeInTheDocument()
+    expect(screen.getByText('La marca es requerida')).toBeInTheDocument()
+    expect(screen.getByText('El modelo es requerido')).toBeInTheDocument()
     expect(onEnviar).not.toHaveBeenCalled()
   })
 })

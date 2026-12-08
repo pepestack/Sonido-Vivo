@@ -16,6 +16,9 @@ import {
   validarStockCritico,
 } from '../../../utils/validaciones'
 
+// mismo valor por defecto que usa la API cuando no se indica el stock crítico
+const STOCK_CRITICO_DEFECTO = 3
+
 const productoVacio = {
   id: '',
   nombre: '',
@@ -92,7 +95,7 @@ export function FormularioProducto(props) {
       precio: Number(valores.precio),
       precioPromocional: valores.precioPromocional === '' ? null : Number(valores.precioPromocional),
       stock: Number(valores.stock),
-      stockCritico: valores.stockCritico === '' ? 0 : Number(valores.stockCritico),
+      stockCritico: valores.stockCritico === '' ? STOCK_CRITICO_DEFECTO : Number(valores.stockCritico),
     })
   }
 
@@ -184,7 +187,7 @@ export function FormularioProducto(props) {
         id="stockCritico"
         etiqueta="Stock Crítico"
         tipo="number"
-        placeholder="Mínimo 0, sin máximo"
+        placeholder={`Si lo dejas vacío: ${STOCK_CRITICO_DEFECTO}`}
         valor={valores.stockCritico}
         onChange={formulario.manejarCambio}
         error={errores.stockCritico}

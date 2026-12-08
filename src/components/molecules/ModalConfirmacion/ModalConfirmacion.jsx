@@ -10,7 +10,7 @@ export function ModalConfirmacion(props){
             <Modal.Body>{props.mensaje}</Modal.Body>
             <Modal.Footer>
                 <Boton variante="outline-secondary" onClick={props.onCancelar}>
-                    Cancelar
+                    {props.textoCancelar ?? 'Cancelar'}
                 </Boton>
                 <Boton variante={props.variante ?? 'primary'} onClick={props.onConfirmar}>
                     {props.textoConfirmar ?? 'Confirmar'}

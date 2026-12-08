@@ -16,7 +16,7 @@ export function PerfilUsuario(props) {
   return (
     <Card as="article" className="shadow-sm border-0">
       <Card.Header as="header" className="bg-dark text-white text-center py-4">
-        <Titulo nivel={1} className="h4 mb-0">Perfil de usuario</Titulo>
+        <Titulo nivel={1} className="h4 mb-0">{props.titulo ?? "Perfil de usuario"}</Titulo>
       </Card.Header>
       <Card.Body className="p-4 p-md-5">
         <figure className="text-center mb-4">
@@ -28,17 +28,26 @@ export function PerfilUsuario(props) {
         </figure>
 
         <ListGroup variant="flush" className="mb-5">
-          <FilaDetalle etiqueta="ID de empleado">{usuario.id}</FilaDetalle>
+          {/* perfilPropio: el id interno y el estado solo le sirven a la administración
+              (quien ve su propio perfil siempre está activo, si no, no podría iniciar sesión) */}
+          {!props.perfilPropio && <FilaDetalle etiqueta="ID de usuario">{usuario.id}</FilaDetalle>}
           <FilaDetalle etiqueta="Correo electrónico">{usuario.correo}</FilaDetalle>
-          <FilaDetalle etiqueta="Comuna">{usuario.comuna}</FilaDetalle>
+          {usuario.fechaNacimiento && (
+            <FilaDetalle etiqueta="Fecha de nacimiento">{usuario.fechaNacimiento}</FilaDetalle>
+          )}
+          <FilaDetalle etiqueta="Dirección">
+            {[usuario.direccion, usuario.comuna, usuario.region].filter(Boolean).join(", ")}
+          </FilaDetalle>
           <FilaDetalle etiqueta="Rol">
             <InsigniaRol rol={usuario.rol} className="px-3 py-2" />
           </FilaDetalle>
-          <FilaDetalle etiqueta="Estado de la cuenta">
-            <Texto como="span" className={`fw-bold ${usuario.activo ? "text-success" : "text-danger"}`}>
-              {usuario.activo ? "Activo" : "Inactivo"}
-            </Texto>
-          </FilaDetalle>
+          {!props.perfilPropio && (
+            <FilaDetalle etiqueta="Estado de la cuenta">
+              <Texto como="span" className={`fw-bold ${usuario.activo ? "text-success" : "text-danger"}`}>
+                {usuario.activo ? "Activo" : "Inactivo"}
+              </Texto>
+            </FilaDetalle>
+          )}
         </ListGroup>
 
         {/* sin onEliminar la barra no muestra el botón: el administrador no se puede desactivar */}

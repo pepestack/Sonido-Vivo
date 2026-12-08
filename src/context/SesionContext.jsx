@@ -49,7 +49,21 @@ export function SesionProvider(props) {
     }
   }, [])
 
-  const valor = { usuario, iniciarSesion, cerrarSesion, verificarSesion }
+  // Tras editar el perfil: el saludo del menú y otros datos guardados de la sesión usan los nuevos.
+  // El rol no se toca: solo lo cambia la API y llega por verificarSesion
+  function actualizarDatosSesion(datos) {
+    setSesion((previa) => {
+      if (!previa) return previa
+      const nueva = {
+        ...previa,
+        usuario: { ...previa.usuario, nombre: datos.nombre, apellido: datos.apellido, correo: datos.correo },
+      }
+      sesionService.guardarSesion(nueva)
+      return nueva
+    })
+  }
+
+  const valor = { usuario, iniciarSesion, cerrarSesion, verificarSesion, actualizarDatosSesion }
 
   return <SesionContext.Provider value={valor}>{props.children}</SesionContext.Provider>
 }

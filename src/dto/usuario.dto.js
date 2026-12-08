@@ -23,6 +23,11 @@ export function crearUsuarioRequestDto(formulario) {
   return { ...crearRegistroRequestDto(formulario), rol: formulario.rol }
 }
 
+// Perfil propio: solo datos personales; la API ignora el rol y el estado aunque vengan
+export function perfilRequestDto(formulario) {
+  return datosPersonales(formulario)
+}
+
 export function actualizarUsuarioRequestDto(formulario) {
   return { ...datosPersonales(formulario), rol: formulario.rol }
 }

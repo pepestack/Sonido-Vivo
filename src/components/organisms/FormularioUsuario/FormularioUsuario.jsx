@@ -11,7 +11,8 @@ import { sinErrores, validarUsuario } from '../../../utils/validaciones'
 // Con valoresIniciales es edición: el RUN y la contraseña no se muestran porque la API no los cambia.
 // onEnviar(usuario): recibe el usuario validado y sin espacios sobrantes
 // regiones, comunasDe(region) y roles llegan por props. La respuesta de la API llega en props.error
-// (mensaje general) y props.erroresServidor ({ campo: mensaje }); props.cargando desactiva el botón
+// (mensaje general) y props.erroresServidor ({ campo: mensaje }); props.cargando desactiva el botón.
+// ocultarRol: para el perfil propio, donde nadie puede cambiar su rol
 export function FormularioUsuario(props) {
   const formulario = useFormulario({ ...usuarioVacio, ...props.valoresIniciales })
   const valores = formulario.valores
@@ -24,7 +25,7 @@ export function FormularioUsuario(props) {
 
   function manejarEnvio(evento) {
     evento.preventDefault()
-    const nuevos = validarUsuario(valores, { edicion })
+    const nuevos = validarUsuario(valores, { edicion, ocultarRol: props.ocultarRol })
     formulario.setErrores(nuevos)
     if (!sinErrores(nuevos)) return
 
@@ -34,7 +35,7 @@ export function FormularioUsuario(props) {
   return (
     <TarjetaFormulario
       titulo={props.titulo}
-      textoGuardar="Guardar Usuario"
+      textoGuardar={props.textoGuardar ?? 'Guardar Usuario'}
       textoCancelar={props.textoCancelar}
       onEnviar={manejarEnvio}
       onCancelar={props.onCancelar}
@@ -45,6 +46,7 @@ export function FormularioUsuario(props) {
         regiones={props.regiones}
         comunasDe={props.comunasDe}
         roles={props.roles}
+        ocultarRol={props.ocultarRol}
         edicion={edicion}
       />
       <MensajeEstado tipo="error">{props.error}</MensajeEstado>

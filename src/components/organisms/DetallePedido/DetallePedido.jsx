@@ -2,6 +2,7 @@ import { Card, Col, Row, Table } from 'react-bootstrap'
 import { Precio } from '../../atoms/Precio/Precio'
 import { Texto } from '../../atoms/Texto/Texto'
 import { Titulo } from '../../atoms/Titulo/Titulo'
+import { HistorialEstados } from '../../molecules/HistorialEstados/HistorialEstados'
 import { InsigniaEstado } from '../../molecules/InsigniaEstado/InsigniaEstado'
 import { ResumenTotales } from '../../molecules/ResumenTotales/ResumenTotales'
 import { formatoFecha, nombreCompleto, numeroPedido } from '../../../utils/formato'
@@ -35,34 +36,57 @@ export function DetallePedido(props) {
               <>
                 <Texto className="mb-1">Despacho a domicilio</Texto>
                 <Texto className="mb-1">{entrega.direccion}, {entrega.comuna}, {entrega.region}</Texto>
+                {/* el número existe desde que el pedido se despacha */}
+                <Texto className="mb-1">
+                  N.º de seguimiento:{' '}
+                  {pedido.seguimiento ? (
+                    <strong className="font-monospace">{pedido.seguimiento}</strong>
+                  ) : (
+                    <Texto como="span" className="text-muted">se asigna al despachar</Texto>
+                  )}
+                </Texto>
               </>
             )}
             <Texto className="small text-muted mb-0">Pago simulado</Texto>
           </Col>
         </Row>
 
-        <Table responsive className="align-middle mb-4">
+        {/* anchos fijos en las columnas de números: encabezado y valores quedan en la misma columna en todos
+            los pedidos. En pantallas chicas el precio unitario pasa bajo el nombre para que la tabla quepa */}
+        <Table className="align-middle mb-4">
           <thead>
             <tr>
-              <th>Producto</th>
-              <th className="text-end">Precio</th>
-              <th className="text-center">Cantidad</th>
-              <th className="text-end">Subtotal</th>
+              <th scope="col">Producto</th>
+              <th scope="col" className="text-end text-nowrap d-none d-sm-table-cell" style={{ width: '20%' }}>Precio</th>
+              <th scope="col" className="text-center text-nowrap" style={{ width: '15%' }}>Cant.</th>
+              <th scope="col" className="text-end text-nowrap" style={{ width: '20%' }}>Subtotal</th>
             </tr>
           </thead>
           <tbody>
             {pedido.items.map((item) => (
               <tr key={item.id}>
-                <td>{item.nombre}</td>
-                <td className="text-end"><Precio monto={item.precio} /></td>
+                <td>
+                  {item.nombre}
+                  <Texto como="span" className="d-block d-sm-none small text-muted">
+                    <Precio monto={item.precio} /> c/u
+                  </Texto>
+                </td>
+                <td className="text-end text-nowrap d-none d-sm-table-cell"><Precio monto={item.precio} /></td>
                 <td className="text-center">{item.cantidad}</td>
-                <td className="text-end"><Precio monto={item.precio * item.cantidad} /></td>
+                <td className="text-end text-nowrap"><Precio monto={item.precio * item.cantidad} /></td>
               </tr>
             ))}
           </tbody>
         </Table>
-        <Row>
+        <Row className="g-4">
+          {pedido.historial?.length > 0 && (
+            <Col xs={12} md={6}>
+              <Titulo nivel={nivel + 1} className="h6 text-uppercase text-muted">Seguimiento del pedido</Titulo>
+              <HistorialEstados historial={pedido.historial} />
+            </Col>
+          )}
           <Col xs={12} md={6} className="ms-auto">
+            <Titulo nivel={nivel + 1} className="h6 text-uppercase text-muted">Resumen de pago</Titulo>
             <ResumenTotales subtotal={pedido.subtotal} despacho={pedido.despacho} total={pedido.total} />
           </Col>
         </Row>

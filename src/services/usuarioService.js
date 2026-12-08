@@ -11,6 +11,17 @@ export async function obtenerUsuario(id) {
   return usuarioDesdeRespuesta(respuesta.data)
 }
 
+// Perfil de quien tiene la sesión: sirve para cualquier rol (GET/PUT /usuarios/me)
+export async function obtenerPerfil() {
+  const respuesta = await api.get('/usuarios/me')
+  return usuarioDesdeRespuesta(respuesta.data)
+}
+
+export async function actualizarPerfil(dto) {
+  const respuesta = await api.put('/usuarios/me', dto)
+  return usuarioDesdeRespuesta(respuesta.data)
+}
+
 export async function crearUsuario(dto) {
   const respuesta = await api.post('/usuarios', dto)
   return usuarioDesdeRespuesta(respuesta.data.usuario)
