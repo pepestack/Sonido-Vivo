@@ -7,6 +7,12 @@ export async function listarProductos() {
   return respuesta.data.map(productoDesdeRespuesta)
 }
 
+// Productos con el stock en su nivel crítico o por debajo; lo filtra la API (solo Administrador y Vendedor)
+export async function listarCriticos() {
+  const respuesta = await api.get('/productos', { params: { critico: true } })
+  return respuesta.data.map(productoDesdeRespuesta)
+}
+
 export async function crearProducto(producto, nombreCategoria) {
   const respuesta = await api.post('/productos', productoRequestDto(producto, nombreCategoria))
   return productoDesdeRespuesta(respuesta.data)

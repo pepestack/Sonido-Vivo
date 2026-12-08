@@ -19,7 +19,7 @@ export function productoDesdeRespuesta(api) {
     precioPromocional: api.precioPromocional ?? null,
     precioFinal: api.precioFinal ?? api.precioPromocional ?? api.precio,
     stock: api.stock,
-    stockCritico: extras.stockCritico ?? 0,
+    stockCritico: api.stockCritico,
     imagen: api.imagen ?? extras.imagen ?? null,
     galeria: extras.galeria ?? [],
     // versión del producto: el PUT la exige para no pisar otra edición o una venta
@@ -44,6 +44,8 @@ export function productoRequestDto(producto, nombreCategoria) {
     // el PUT reemplaza todo: si no se envía, la promoción existente se borra
     precioPromocional: numeroOpcional(producto.precioPromocional),
     stock: Number(producto.stock),
+    // null: la API usa su valor por defecto al crear y conserva el actual al editar
+    stockCritico: numeroOpcional(producto.stockCritico),
     imagen: producto.imagen || null,
     ...(producto.actualizadoEn && { actualizadoEn: producto.actualizadoEn }),
   }
