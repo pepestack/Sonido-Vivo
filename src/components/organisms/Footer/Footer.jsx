@@ -5,6 +5,7 @@ import { ListaEnlaces } from "../../molecules/ListaEnlaces/ListaEnlaces";
 import { Texto } from "../../atoms/Texto/Texto";
 import { FormularioNewsletter } from "../../molecules/FormularioNewsletter/FormularioNewsletter";
 import { esRutaActiva } from "../../../utils/rutas";
+import { tienda } from "../../../data/tienda";
 
 export function Footer(props) {
   const barraInferior = (
@@ -40,6 +41,13 @@ export function Footer(props) {
         <Row className="g-4 text-white">
           <Col xs={12} md={6} lg={3}>
             <Titulo nivel={3}>Sonido Vivo</Titulo>
+            <address className="mb-3">
+              <Icono icono="bi bi-geo-alt-fill" className="me-2" />
+              {tienda.direccion}, {tienda.comuna}
+              <br />
+              <Icono icono="bi bi-clock" className="me-2" />
+              {tienda.horario}
+            </address>
             <div className="mb-4">
               <Icono icono="fa-brands fa-cc-visa fa-2x" className="me-2" />
               <Icono icono="fa-brands fa-cc-mastercard fa-2x" />

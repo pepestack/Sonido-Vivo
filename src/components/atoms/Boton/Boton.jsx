@@ -6,10 +6,15 @@ export function Boton(props){
     const disabled = props.disabled ?? false
     const className = props.className ?? ''
     const esNaranja = variante === 'naranja'
+    // con href se dibuja como enlace (<a>); externo: abre en otra pestaña sin dar acceso a esta
+    const enlaceExterno = props.href && props.externo
 
     return(
         <Button
-            type={tipo}
+            type={props.href ? undefined : tipo}
+            href={props.href}
+            target={enlaceExterno ? '_blank' : undefined}
+            rel={enlaceExterno ? 'noopener noreferrer' : undefined}
             variant={esNaranja ? '' : variante}
             size={props.tamano}
             disabled={disabled}
