@@ -8,18 +8,18 @@ const columnas = [
   { texto: 'Monto', className: 'text-end pe-4' },
 ]
 
-// productos: [{ id, nombre, unidades, monto }] ya ordenados (ver resumenVentas en pedidoService)
+// productos: [{ codigo, nombre, unidades, monto }] ya ordenados (los calcula la API de reportes)
 export function TablaMasVendidos(props) {
   return (
     <TablaAdmin
       titulo="Productos más vendidos"
       columnas={columnas}
       vacia={props.productos.length === 0}
-      mensajeVacio="Todavía no hay ventas."
+      mensajeVacio={props.mensajeVacio ?? "Todavía no hay ventas."}
       className="shadow-sm border-0 h-100"
     >
       {props.productos.map((producto, indice) => (
-        <tr key={producto.id}>
+        <tr key={producto.codigo}>
           <td className="ps-4 fw-bold">{indice + 1}</td>
           <td>{producto.nombre}</td>
           <td className="text-center">{producto.unidades}</td>
