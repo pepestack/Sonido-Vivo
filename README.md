@@ -157,6 +157,18 @@ El resumen de la última medición está en [docs/reporte-de-cobertura.html](doc
 
 Google solo acepta orígenes `localhost` o HTTPS: para usar *Continuar con Google* en el servidor, sirva la página con un dominio (Caddy obtiene el certificado solo) y agréguelo como origen autorizado. Para Webpay, la API necesita `FRONTEND_URL` y una `API_URL` completa.
 
+## Créditos
+
+Animaciones adaptadas al proyecto (no son copias exactas):
+
+| Animación | Origen | Dónde se usa |
+|---|---|---|
+| Spotlight Card | [React Bits](https://reactbits.dev) | Tarjetas de la presentación en el inicio (`atoms/SpotlightCard`) |
+| Morph Slider | [React Bits](https://reactbits.dev) | Carrusel principal, con `motion` en lugar de `gsap` (`organisms/MorphSlider`) |
+| Splitting Text | [Animate UI](https://animate-ui.com) | Título "Sonido Vivo" del inicio |
+| Image Zoom | [Animate UI](https://animate-ui.com) | Imagen en el detalle de producto |
+| Effect | [Animate UI](https://animate-ui.com) | Entrada de las grillas de categorías y productos |
+
 ## Bitácora
 
 > **Nota (2026-10-22):** Sebastian Navarro cambió de cuenta de GitHub. Desde hace una semana trabaja solo con **sebi-nvrro**; los commits anteriores firmados como **sebi-nm** también son suyos.
