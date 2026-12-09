@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useNavigate, useParams } from 'react-router-dom'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { AvisoVacio } from '../../components/molecules/AvisoVacio/AvisoVacio'
-import { Encabezado } from '../../components/molecules/Encabezado/Encabezado'
+import { Encabezado } from '../../components/organisms/Encabezado/Encabezado'
 import { ModalConfirmacion } from '../../components/molecules/ModalConfirmacion/ModalConfirmacion'
 import { FichaProductoAdmin } from '../../components/organisms/FichaProductoAdmin/FichaProductoAdmin'
 import { VistaImagenProducto } from '../../components/organisms/VistaImagenProducto/VistaImagenProducto'
@@ -28,21 +28,21 @@ export default function AdminVerProducto() {
 
   if (productosCtx.cargando) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <MensajeEstado tipo="neutro">Cargando producto...</MensajeEstado>
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
   if (!producto) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <AvisoVacio
           titulo="Producto no encontrado"
           textoBoton="Volver al inventario"
           onAccion={() => navigate('/admin/productos')}
         />
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
@@ -58,7 +58,7 @@ export default function AdminVerProducto() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Encabezado titulo="Detalle Producto" />
       <MensajeEstado tipo="error" className="mb-3">{error}</MensajeEstado>
       <Row className="g-4">
@@ -78,6 +78,6 @@ export default function AdminVerProducto() {
         onConfirmar={eliminar}
         onCancelar={() => setConfirmando(false)}
       />
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

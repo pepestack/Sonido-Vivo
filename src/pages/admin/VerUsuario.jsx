@@ -8,7 +8,7 @@ import { AvisoVacio } from "../../components/molecules/AvisoVacio/AvisoVacio";
 import { ModalConfirmacion } from "../../components/molecules/ModalConfirmacion/ModalConfirmacion";
 import { PerfilUsuario } from "../../components/organisms/PerfilUsuario/PerfilUsuario";
 import { TablaPedidos } from "../../components/organisms/TablaPedidos/TablaPedidos";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { usePedidos } from "../../context/PedidosContext";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
 import { useUsuario } from "../../hooks/useUsuario";
@@ -50,15 +50,15 @@ export default function VerUsuario() {
 
   if (consulta.cargando) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <MensajeEstado tipo="neutro">Cargando usuario...</MensajeEstado>
-      </PlantillaPrivada>
+      </LayoutPrivado>
     );
   }
 
   if (!usuario) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         {consulta.noEncontrado ? (
           <AvisoVacio
             titulo="Usuario no encontrado"
@@ -69,12 +69,12 @@ export default function VerUsuario() {
         ) : (
           <MensajeEstado tipo="error">{consulta.error}</MensajeEstado>
         )}
-      </PlantillaPrivada>
+      </LayoutPrivado>
     );
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           <PerfilUsuario
@@ -108,6 +108,6 @@ export default function VerUsuario() {
         onConfirmar={eliminar}
         onCancelar={() => setConfirmando(false)}
       />
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

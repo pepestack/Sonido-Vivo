@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom'
-import { useSesion } from '../../../context/SesionContext'
-import { esAdministrador } from '../../../utils/roles'
+import { useSesion } from '../context/SesionContext'
+import { esAdministrador } from '../utils/roles'
 
 // Protege rutas del panel que solo puede usar un Administrador (ej. gestión de usuarios).
 // Con sesión de otro rol se vuelve al inicio del panel; sin sesión se deja pasar

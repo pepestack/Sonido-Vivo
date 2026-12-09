@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstado";
-import { Encabezado } from "../../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../../components/organisms/Encabezado/Encabezado";
 import { TablaProductos } from "../../components/organisms/TablaProductos/TablaProductos";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { useCategorias } from "../../context/CategoriasContext";
 import { useProductos } from "../../context/ProductosContext";
 import { useSesion } from "../../context/SesionContext";
@@ -46,7 +46,7 @@ export default function AdminProductos() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Encabezado
         titulo="Gestión de Inventario"
         subtitulo="Listado de productos"
@@ -76,6 +76,6 @@ export default function AdminProductos() {
         onConfirmar={eliminar}
         onCancelar={() => setConfirmando(false)}
       />
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

@@ -1,4 +1,4 @@
-import { Encabezado } from '../../molecules/Encabezado/Encabezado'
+import { Encabezado } from '../Encabezado/Encabezado'
 import { SelectorEnLinea } from '../../molecules/SelectorEnLinea/SelectorEnLinea'
 
 // titulo: lo arma la página según la URL (catálogo, categoría o búsqueda)

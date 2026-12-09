@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { FichaProducto } from "../components/organisms/FichaProducto/FichaProducto";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useCarrito } from "../context/CarritoContext";
 import { useProductos } from "../context/ProductosContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
@@ -19,33 +19,33 @@ export default function DetalleProducto() {
 
   if (productosCtx.cargando) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <MensajeEstado tipo="neutro" className="my-5 text-center">Cargando producto...</MensajeEstado>
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   if (!producto) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="Producto no encontrado"
           texto={`No existe un producto con el código "${params.id}".`}
           textoBoton="Ir al catálogo"
           onAccion={() => navigate("/catalogo")}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <FichaProducto
         key={producto.id}
         producto={producto}
         enCarrito={carrito.cantidadEnCarrito(producto.id)}
         onAgregar={carrito.agregarAlCarrito}
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

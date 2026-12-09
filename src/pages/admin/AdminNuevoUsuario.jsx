@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useNavigate } from 'react-router-dom'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { FormularioUsuario } from '../../components/organisms/FormularioUsuario/FormularioUsuario'
 import { useTituloPagina } from '../../hooks/useTituloPagina'
 import { comunasDe, regiones } from '../../data/ubicaciones'
@@ -32,7 +32,7 @@ export default function AdminNuevoUsuario() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} lg={8}>
           <FormularioUsuario
@@ -49,6 +49,6 @@ export default function AdminNuevoUsuario() {
           />
         </Col>
       </Row>
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

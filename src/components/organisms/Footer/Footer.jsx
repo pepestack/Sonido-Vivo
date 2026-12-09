@@ -3,9 +3,8 @@ import { Icono } from "../../atoms/Icono/Icono";
 import { Titulo } from "../../atoms/Titulo/Titulo";
 import { ListaEnlaces } from "../../molecules/ListaEnlaces/ListaEnlaces";
 import { Texto } from "../../atoms/Texto/Texto";
-import { FormularioNewsletter } from "../../molecules/FormularioNewsletter/FormularioNewsletter";
+import { FormularioNewsletter } from "../FormularioNewsletter/FormularioNewsletter";
 import { esRutaActiva } from "../../../utils/rutas";
-import { tienda } from "../../../data/tienda";
 
 export function Footer(props) {
   const barraInferior = (
@@ -43,10 +42,10 @@ export function Footer(props) {
             <Titulo nivel={3}>Sonido Vivo</Titulo>
             <address className="mb-3">
               <Icono icono="bi bi-geo-alt-fill" className="me-2" />
-              {tienda.direccion}, {tienda.comuna}
+              {props.tienda.direccion}, {props.tienda.comuna}
               <br />
               <Icono icono="bi bi-clock" className="me-2" />
-              {tienda.horario}
+              {props.tienda.horario}
             </address>
             <div className="mb-4">
               <Icono icono="fa-brands fa-cc-visa fa-2x" className="me-2" />

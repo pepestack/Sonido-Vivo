@@ -1,5 +1,5 @@
 import { Col, Row } from 'react-bootstrap'
-import { PlantillaPublica } from '../components/templates/PlantillaPublica/PlantillaPublica'
+import { LayoutPublico } from '../layouts/LayoutPublico'
 import { Contacto } from '../components/organisms/Contacto/Contacto'
 import { MapaTienda } from '../components/organisms/MapaTienda/MapaTienda'
 import { tienda } from '../data/tienda'
@@ -10,7 +10,7 @@ export default function ContactoPage() {
   useTituloPagina('Contacto')
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           <Contacto onEnviar={guardarMensaje} />
@@ -21,7 +21,7 @@ export default function ContactoPage() {
           <MapaTienda tienda={tienda} />
         </Col>
       </Row>
-    </PlantillaPublica>
+    </LayoutPublico>
   )
 }
 

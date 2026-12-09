@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { PlantillaPublica } from '../components/templates/PlantillaPublica/PlantillaPublica'
+import { LayoutPublico } from '../layouts/LayoutPublico'
 import { Login } from '../components/organisms/Login/Login'
 import { useSesion } from '../context/SesionContext'
 import { useTituloPagina } from '../hooks/useTituloPagina'
@@ -61,7 +61,7 @@ function LoginPage() {
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <Row as="section" className="justify-content-center">
         <Col as="article" xs={12} md={6} lg={4}>
           <Login
@@ -74,7 +74,7 @@ function LoginPage() {
           />
         </Col>
       </Row>
-    </PlantillaPublica>
+    </LayoutPublico>
   )
 }
 

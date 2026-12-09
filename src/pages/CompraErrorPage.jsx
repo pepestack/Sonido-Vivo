@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { AvisoResultado } from "../components/organisms/AvisoResultado/AvisoResultado";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useSesion } from "../context/SesionContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 
@@ -17,7 +17,7 @@ export default function CompraErrorPage() {
     : "No pudimos procesar tu compra.");
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <AvisoResultado
         icono="bi bi-x-circle-fill"
         colorIcono="text-danger"
@@ -34,6 +34,6 @@ export default function CompraErrorPage() {
           else navigate(confirmacionIncierta && usuario ? "/mis-pedidos" : "/checkout");
         }}
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

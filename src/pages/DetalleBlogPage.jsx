@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { ArticuloBlog } from "../components/organisms/ArticuloBlog/ArticuloBlog";
 import { SeccionComentarios } from "../components/organisms/SeccionComentarios/SeccionComentarios";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 import { blogs } from "../data/blogs";
 
@@ -17,25 +17,25 @@ export default function DetalleBlogPage() {
 
   if (!blog) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="Artículo no encontrado"
           texto={`No existe un artículo con el ID "${params.id}".`}
           textoBoton="Volver al blog"
           onAccion={() => navigate("/blog")}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <ArticuloBlog blog={blog} />
 
       <SeccionComentarios
         comentarios={blog.comentarios}
         onNavegar={navigate}
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

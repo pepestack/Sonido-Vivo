@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { PerfilUsuario } from "../components/organisms/PerfilUsuario/PerfilUsuario";
-import { PlantillaPrivada } from "../components/templates/PlantillaPrivada/PlantillaPrivada";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPrivado } from "../layouts/LayoutPrivado";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useSesion } from "../context/SesionContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 import { usePerfil } from "../hooks/useUsuario";
@@ -15,7 +15,7 @@ export default function PerfilPage(props) {
   const navigate = useNavigate();
   const sesion = useSesion();
   const consulta = usePerfil(sesion.usuario?.id);
-  const Plantilla = props.panel ? PlantillaPrivada : PlantillaPublica;
+  const Plantilla = props.panel ? LayoutPrivado : LayoutPublico;
   const base = props.panel ? "/admin" : "";
   useTituloPagina("Mi perfil");
 

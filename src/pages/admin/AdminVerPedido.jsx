@@ -5,7 +5,7 @@ import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstad
 import { ModalConfirmacion } from "../../components/molecules/ModalConfirmacion/ModalConfirmacion";
 import { DetallePedido } from "../../components/organisms/DetallePedido/DetallePedido";
 import { GestionPedido } from "../../components/organisms/GestionPedido/GestionPedido";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { usePedidos } from "../../context/PedidosContext";
 import { useProductos } from "../../context/ProductosContext";
 import { useSesion } from "../../context/SesionContext";
@@ -103,11 +103,11 @@ function VistaPedido(props) {
 
   if (!pedido) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <MensajeEstado tipo={error ? "error" : "neutro"}>
           {cargando ? "Cargando pedido…" : error}
         </MensajeEstado>
-      </PlantillaPrivada>
+      </LayoutPrivado>
     );
   }
 
@@ -118,7 +118,7 @@ function VistaPedido(props) {
   const puedeCancelar = esAdministrador(usuario) && pedido.estado === "En preparación";
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="g-4">
         <Col xs={12} xl={8}>
           <DetallePedido pedido={pedido} nivelTitulo={1} />
@@ -146,6 +146,6 @@ function VistaPedido(props) {
         onConfirmar={() => gestionar(porConfirmar === "cancelar" ? undefined : porConfirmar)}
         onCancelar={() => setConfirmando(false)}
       />
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

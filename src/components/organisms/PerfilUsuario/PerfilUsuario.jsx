@@ -1,6 +1,6 @@
 import { Card, ListGroup } from "react-bootstrap";
 import { Avatar } from "../../atoms/Avatar/Avatar";
-import { FilaDetalle } from "../../atoms/FilaDetalle/FilaDetalle";
+import { FilaDetalle } from "../../molecules/FilaDetalle/FilaDetalle";
 import { Texto } from "../../atoms/Texto/Texto";
 import { Titulo } from "../../atoms/Titulo/Titulo";
 import { BarraAcciones } from "../../molecules/BarraAcciones/BarraAcciones";

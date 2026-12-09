@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useNavigate } from 'react-router-dom'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { FormularioProducto } from '../../components/organisms/FormularioProducto/FormularioProducto'
 import { useTituloPagina } from '../../hooks/useTituloPagina'
 import { useCategorias } from '../../context/CategoriasContext'
@@ -33,7 +33,7 @@ export default function AdminNuevoProducto() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           <FormularioProducto
@@ -49,6 +49,6 @@ export default function AdminNuevoProducto() {
           />
         </Col>
       </Row>
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

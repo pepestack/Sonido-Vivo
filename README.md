@@ -69,7 +69,9 @@ Los componentes siguen **Atomic Design** (átomos, moléculas, organismos y plan
 
 ```
 src/
-├── components/   atoms · molecules · organisms · templates
+├── components/   atoms · molecules · organisms · templates (plantillas sin datos)
+├── layouts/      conectan las plantillas con sesión, carrito y navegación
+├── routes/       protección de rutas (ej. solo Administrador)
 ├── pages/        páginas públicas y del panel (pages/admin)
 ├── context/      sesión, carrito, productos, categorías y pedidos
 ├── services/     una función por operación de la API
@@ -163,7 +165,7 @@ Animaciones adaptadas al proyecto (no son copias exactas):
 
 | Animación | Origen | Dónde se usa |
 |---|---|---|
-| Spotlight Card | [React Bits](https://reactbits.dev) | Tarjetas de la presentación en el inicio (`atoms/SpotlightCard`) |
+| Spotlight Card | [React Bits](https://reactbits.dev) | Tarjetas de la presentación en el inicio (`molecules/SpotlightCard`) |
 | Morph Slider | [React Bits](https://reactbits.dev) | Carrusel principal, con `motion` en lugar de `gsap` (`organisms/MorphSlider`) |
 | Splitting Text | [Animate UI](https://animate-ui.com) | Título "Sonido Vivo" del inicio |
 | Image Zoom | [Animate UI](https://animate-ui.com) | Imagen en el detalle de producto |

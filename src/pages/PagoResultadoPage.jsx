@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { AvisoResultado } from "../components/organisms/AvisoResultado/AvisoResultado";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useCarrito } from "../context/CarritoContext";
 import { useSesion } from "../context/SesionContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
@@ -52,7 +52,7 @@ export default function PagoResultadoPage() {
   const verPedido = estado !== "rechazado" && usuario && pedidoId;
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <AvisoResultado
         icono={resultado.icono}
         colorIcono={resultado.color}
@@ -64,6 +64,6 @@ export default function PagoResultadoPage() {
         textoBoton={verPedido ? "Ver mi pedido" : "Ir al inicio"}
         onAccion={() => navigate(verPedido ? `/mis-pedidos/${pedidoId}` : "/")}
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

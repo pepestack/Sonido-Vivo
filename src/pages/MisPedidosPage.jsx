@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
-import { Encabezado } from "../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../components/organisms/Encabezado/Encabezado";
 import { TablaPedidos } from "../components/organisms/TablaPedidos/TablaPedidos";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { usePedidos } from "../context/PedidosContext";
 import { useSesion } from "../context/SesionContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
@@ -17,20 +17,20 @@ export default function MisPedidosPage() {
 
   if (!sesion.usuario) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="Inicia sesión para ver tus pedidos"
           textoBoton="Iniciar sesión"
           onAccion={() => navigate("/login", { state: { desde: "/mis-pedidos" } })}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   const pedidos = pedidosDeUsuario(pedidosCtx.pedidos, sesion.usuario.id);
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       {pedidosCtx.cargandoPedidos ? (
         <MensajeEstado tipo="neutro">Cargando pedidos…</MensajeEstado>
       ) : pedidosCtx.errorPedidos ? (
@@ -48,6 +48,6 @@ export default function MisPedidosPage() {
           <TablaPedidos pedidos={pedidos} onVer={(pedido) => navigate(`/mis-pedidos/${pedido.id}`)} />
         </>
       )}
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

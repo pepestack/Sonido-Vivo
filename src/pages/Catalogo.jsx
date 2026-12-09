@@ -6,7 +6,7 @@ import { useProductos } from "../context/ProductosContext"
 import { useCategorias } from "../context/CategoriasContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 import { filtrarProductos } from "../utils/filtrarProductos";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 
 export default function Catalogo() {
@@ -30,7 +30,7 @@ export default function Catalogo() {
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <BarraCatalogo
         titulo={titulo}
         categoria={nombre || 'todos'}
@@ -48,6 +48,6 @@ export default function Catalogo() {
           mostrarDescripcion
         />
       )}
-    </PlantillaPublica>
+    </LayoutPublico>
   )
 }

@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { Col, Row } from "react-bootstrap";
 import { Navigate } from "react-router-dom";
 import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstado";
-import { Encabezado } from "../../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../../components/organisms/Encabezado/Encabezado";
 import { FiltroFechas } from "../../components/organisms/FiltroFechas/FiltroFechas";
 import { GrillaEstadisticas } from "../../components/organisms/GrillaEstadisticas/GrillaEstadisticas";
 import { PedidosPorEstado } from "../../components/organisms/PedidosPorEstado/PedidosPorEstado";
 import { TablaMasVendidos } from "../../components/organisms/TablaMasVendidos/TablaMasVendidos";
 import { TablaVentasPorDia } from "../../components/organisms/TablaVentasPorDia/TablaVentasPorDia";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { useSesion } from "../../context/SesionContext";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
 import { obtenerMensajeError } from "../../services/errores";
@@ -66,7 +66,7 @@ export default function AdminReportes() {
   ];
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Encabezado
         titulo="Reportes"
         subtitulo={reporte
@@ -99,6 +99,6 @@ export default function AdminReportes() {
           <TablaVentasPorDia dias={reporte.ventasPorDia} />
         </div>
       )}
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

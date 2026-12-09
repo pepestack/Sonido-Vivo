@@ -46,7 +46,7 @@ const falloff = (color, softness) => {
   return list.join(', ');
 };
 
-const SpotlightCard = ({
+export function SpotlightCard({
   children,
   className = '',
   style,
@@ -63,7 +63,7 @@ const SpotlightCard = ({
   grain = 0,
   theme = 'dark',
   ...rest
-}) => {
+}) {
   const rootRef = useRef(null);
   const lightRef = useRef(null);
   const grainRef = useRef(null);
@@ -284,6 +284,5 @@ const SpotlightCard = ({
       <span ref={edgeRef} className="spotlight-card__edge" aria-hidden="true" />
     </div>
   );
-};
+}
 
-export default SpotlightCard;

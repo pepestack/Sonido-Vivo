@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useNavigate } from 'react-router-dom'
 import { FormularioCategoria } from '../../components/organisms/FormularioCategoria/FormularioCategoria'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { useCategorias } from '../../context/CategoriasContext'
 import { useTituloPagina } from '../../hooks/useTituloPagina'
 import { obtenerErroresCampos, obtenerMensajeError } from '../../services/errores'
@@ -27,7 +27,7 @@ export default function AdminNuevaCategoria() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           <FormularioCategoria
@@ -40,6 +40,6 @@ export default function AdminNuevaCategoria() {
           />
         </Col>
       </Row>
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

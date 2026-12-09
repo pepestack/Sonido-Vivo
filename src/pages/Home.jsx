@@ -11,7 +11,7 @@ import { GrillaProductos } from '../components/organisms/GrillaProductos/GrillaP
 import { GrillaCategorias } from '../components/organisms/GrillaCategorias/GrillaCategorias'
 import { conCantidades } from '../services/categoriaService'
 import { useNavigate } from "react-router-dom";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 
 export default function Home(){
     const navigate = useNavigate()
@@ -25,7 +25,7 @@ export default function Home(){
     const categorias = conCantidades(categoriasCtx.categorias, productosCtx.productos).filter((c) => c.cantidad > 0)
 
     return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <CarruselHero imagenes={imagenesCarrusel}/>
       <SeccionPresentacion
         titulo="Sonido Vivo"
@@ -51,6 +51,6 @@ export default function Home(){
         onNavegar={navigate}
         className="my-5 py-5"
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   )
 }
