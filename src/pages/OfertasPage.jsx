@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { GrillaProductos } from "../components/organisms/GrillaProductos/GrillaProductos";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useCarrito } from "../context/CarritoContext";
 import { useProductos } from "../context/ProductosContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
@@ -16,7 +16,7 @@ export default function OfertasPage() {
   const ofertas = productosEnOferta(productosCtx.productos);
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <GrillaProductos
         titulo="Ofertas"
         nivelTitulo={1}
@@ -25,6 +25,6 @@ export default function OfertasPage() {
         onNavegar={navigate}
         mostrarDescripcion
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

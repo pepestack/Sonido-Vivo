@@ -5,10 +5,10 @@ import { Enlace } from "../components/atoms/Enlace/Enlace";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { Texto } from "../components/atoms/Texto/Texto";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
-import { Encabezado } from "../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../components/organisms/Encabezado/Encabezado";
 import { FormularioCheckout } from "../components/organisms/FormularioCheckout/FormularioCheckout";
 import { ResumenOrden } from "../components/organisms/ResumenOrden/ResumenOrden";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useCarrito } from "../context/CarritoContext";
 import { usePedidos } from "../context/PedidosContext";
 import { useSesion } from "../context/SesionContext";
@@ -45,22 +45,22 @@ export default function CheckoutPage() {
 
   if (redirigiendo) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <MensajeEstado tipo="neutro">Redirigiendo a Webpay para completar el pago…</MensajeEstado>
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   if (carrito.items.length === 0 && !pedidosCtx.comprando) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="No hay nada que pagar"
           texto="Tu carrito está vacío. Agrega productos desde el catálogo."
           textoBoton="Ir al catálogo"
           onAccion={() => navigate("/catalogo")}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
@@ -91,7 +91,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <Encabezado titulo="Finalizar compra" subtitulo="Revisa tus datos y confirma el pago." />
       {sesion.usuario ? (
         <Texto className="text-success">
@@ -133,6 +133,6 @@ export default function CheckoutPage() {
           />
         </Col>
       </Row>
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

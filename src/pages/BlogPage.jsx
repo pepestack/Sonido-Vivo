@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Titulo } from "../components/atoms/Titulo/Titulo";
 import { ListaBlogs } from "../components/organisms/ListaBlogs/ListaBlogs";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { blogs } from "../data/blogs";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 
@@ -10,12 +10,12 @@ export default function BlogPage() {
   useTituloPagina("Blogs");
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <Titulo nivel={1} className="h2 text-center fw-bold mb-5 text-uppercase">
         Noticias Importantes
       </Titulo>
 
       <ListaBlogs blogs={blogs} onNavegar={navigate} />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

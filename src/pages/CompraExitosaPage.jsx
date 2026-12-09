@@ -6,7 +6,7 @@ import { Texto } from "../components/atoms/Texto/Texto";
 import { Titulo } from "../components/atoms/Titulo/Titulo";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { DetallePedido } from "../components/organisms/DetallePedido/DetallePedido";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { usePedidos } from "../context/PedidosContext";
 import { useSesion } from "../context/SesionContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
@@ -24,19 +24,19 @@ export default function CompraExitosaPage() {
 
   if (!pedido) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="Pedido no encontrado"
           texto="El comprobante está disponible al terminar la compra. Si compraste con tu cuenta, puedes consultarlo en Mis pedidos."
           textoBoton={sesion.usuario ? "Ver mis pedidos" : "Ir al inicio"}
           onAccion={() => navigate(sesion.usuario ? "/mis-pedidos" : "/")}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <Row className="justify-content-center">
         <Col xs={12} lg={9}>
           <section className="text-center mb-4">
@@ -59,6 +59,6 @@ export default function CompraExitosaPage() {
           </div>
         </Col>
       </Row>
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

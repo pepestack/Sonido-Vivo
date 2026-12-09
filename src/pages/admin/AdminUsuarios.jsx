@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { Form } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstado";
-import { Encabezado } from "../../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../../components/organisms/Encabezado/Encabezado";
 import { ModalConfirmacion } from "../../components/molecules/ModalConfirmacion/ModalConfirmacion";
 import { TablaUsuarios } from "../../components/organisms/TablaUsuarios/TablaUsuarios";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { useSesion } from "../../context/SesionContext";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
 import { obtenerMensajeError } from "../../services/errores";
@@ -86,7 +86,7 @@ export default function AdminUsuarios() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Encabezado
         titulo="Gestión de Usuarios"
         subtitulo="Listado de vendedores"
@@ -124,6 +124,6 @@ export default function AdminUsuarios() {
         onConfirmar={desactivar}
         onCancelar={() => setConfirmando(false)}
       />
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

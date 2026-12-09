@@ -25,7 +25,7 @@ import { CategoriasProvider } from "./context/CategoriasContext";
 import { CarritoProvider } from "./context/CarritoContext";
 import { SesionProvider } from "./context/SesionContext";
 import { PedidosProvider } from "./context/PedidosContext";
-import { RutaSoloAdministrador } from "./components/templates/RutaSoloAdministrador/RutaSoloAdministrador";
+import { RutaSoloAdministrador } from "./routes/RutaSoloAdministrador";
 import NoEncontrado from "./pages/NoEncontrado";
 import AdminVerProducto from "./pages/admin/AdminVerProducto";
 import AdminNuevoProducto from "./pages/admin/AdminNuevoProducto";

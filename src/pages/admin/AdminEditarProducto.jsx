@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useNavigate, useParams } from 'react-router-dom'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { AvisoVacio } from '../../components/molecules/AvisoVacio/AvisoVacio'
 import { MensajeEstado } from '../../components/atoms/MensajeEstado/MensajeEstado'
 import { FormularioProducto } from '../../components/organisms/FormularioProducto/FormularioProducto'
@@ -24,21 +24,21 @@ export default function AdminEditarProducto() {
 
   if (productosCtx.cargando || categoriasCtx.cargando) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <MensajeEstado tipo="neutro">Cargando producto...</MensajeEstado>
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
   if (!producto) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <AvisoVacio
           titulo="Producto no encontrado"
           textoBoton="Volver al inventario"
           onAccion={() => navigate('/admin/productos')}
         />
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
@@ -64,7 +64,7 @@ export default function AdminEditarProducto() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           {/* key: si cambia el producto (o su versión tras recargar), el formulario se vuelve a montar con sus datos */}
@@ -82,6 +82,6 @@ export default function AdminEditarProducto() {
           />
         </Col>
       </Row>
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

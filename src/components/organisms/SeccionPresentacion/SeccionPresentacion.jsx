@@ -4,7 +4,7 @@ import { Imagen } from "../../atoms/Imagen/Imagen";
 import { Titulo } from "../../atoms/Titulo/Titulo";
 import { Texto } from "../../atoms/Texto/Texto";
 import { Boton } from "../../atoms/Boton/Boton";
-import SpotlightCard from "../../atoms/SpotlightCard/SpotlightCard";
+import { SpotlightCard } from "../../molecules/SpotlightCard/SpotlightCard";
 
 // children: contenido extra bajo el texto principal (ej. más párrafos)
 // El botón solo se muestra si viene textoBoton

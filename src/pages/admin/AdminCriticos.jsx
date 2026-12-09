@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstado";
-import { Encabezado } from "../../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../../components/organisms/Encabezado/Encabezado";
 import { TablaProductos } from "../../components/organisms/TablaProductos/TablaProductos";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { useCategorias } from "../../context/CategoriasContext";
 import { useSesion } from "../../context/SesionContext";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
@@ -49,7 +49,7 @@ export default function AdminCriticos() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Encabezado
         titulo="Productos críticos"
         subtitulo="Productos con stock igual o menor a su stock crítico"
@@ -67,6 +67,6 @@ export default function AdminCriticos() {
           onEditar={(producto) => navigate(`/admin/productos/${producto.id}/editar`)}
         />
       )}
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

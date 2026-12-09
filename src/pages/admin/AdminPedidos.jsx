@@ -3,10 +3,10 @@ import { puedeGestionarPedidos } from "../../utils/roles";
 import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstado";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { Encabezado } from "../../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../../components/organisms/Encabezado/Encabezado";
 import { SelectorEnLinea } from "../../components/molecules/SelectorEnLinea/SelectorEnLinea";
 import { TablaPedidos } from "../../components/organisms/TablaPedidos/TablaPedidos";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { usePedidos } from "../../context/PedidosContext";
 import { ESTADOS_PEDIDO } from "../../data/pedidos";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
@@ -38,7 +38,7 @@ export default function AdminPedidos() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <MensajeEstado tipo={pedidosCtx.errorPedidos ? "error" : "neutro"}>
         {pedidosCtx.cargandoPedidos ? "Cargando pedidos…" : pedidosCtx.errorPedidos}
       </MensajeEstado>
@@ -65,6 +65,6 @@ export default function AdminPedidos() {
           onVer={(pedido) => navigate(`/admin/pedidos/${pedido.id}`)}
         />
       )}
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

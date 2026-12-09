@@ -4,7 +4,7 @@ import { Boton } from "../components/atoms/Boton/Boton";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { DetallePedido } from "../components/organisms/DetallePedido/DetallePedido";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useDetallePedido } from "../hooks/useDetallePedido";
 import { useSesion } from "../context/SesionContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
@@ -19,18 +19,18 @@ export default function MiPedidoPage() {
 
   if (!sesion.usuario) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="Inicia sesión para ver tus pedidos"
           textoBoton="Iniciar sesión"
           onAccion={() => navigate("/login", { state: { desde: `/mis-pedidos/${params.id}` } })}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       {cargando ? (
         <MensajeEstado tipo="neutro">Cargando pedido…</MensajeEstado>
       ) : error ? (
@@ -52,6 +52,6 @@ export default function MiPedidoPage() {
           onAccion={() => navigate("/mis-pedidos")}
         />
       )}
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

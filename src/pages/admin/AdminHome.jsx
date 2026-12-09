@@ -3,10 +3,10 @@ import { puedeGestionarPedidos } from "../../utils/roles";
 import { MensajeEstado } from "../../components/atoms/MensajeEstado/MensajeEstado";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Encabezado } from "../../components/molecules/Encabezado/Encabezado";
+import { Encabezado } from "../../components/organisms/Encabezado/Encabezado";
 import { GrillaEstadisticas } from "../../components/organisms/GrillaEstadisticas/GrillaEstadisticas";
 import { PanelAdmin } from "../../components/organisms/PanelAdmin/PanelAdmin";
-import { PlantillaPrivada } from "../../components/templates/PlantillaPrivada/PlantillaPrivada";
+import { LayoutPrivado } from "../../layouts/LayoutPrivado";
 import { usePedidos } from "../../context/PedidosContext";
 import { useProductos } from "../../context/ProductosContext";
 import { useTituloPagina } from "../../hooks/useTituloPagina";
@@ -85,7 +85,7 @@ export default function AdminHome() {
   ];
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <MensajeEstado tipo={pedidosCtx.errorPedidos ? "error" : "neutro"}>
         {pedidosCtx.cargandoPedidos ? "Cargando pedidos…" : pedidosCtx.errorPedidos}
       </MensajeEstado>
@@ -96,6 +96,6 @@ export default function AdminHome() {
       />
       <GrillaEstadisticas estadisticas={mostrarPedidos ? estadisticas : estadisticas.slice(2)} />
       <PanelAdmin accesos={mostrarPedidos ? accesos : accesos.slice(2)} onNavegar={navigate} />
-    </PlantillaPrivada>
+    </LayoutPrivado>
   );
 }

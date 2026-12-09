@@ -3,7 +3,7 @@ import { SeccionPresentacion } from "../components/organisms/SeccionPresentacion
 import { GrillaDestacados } from "../components/organisms/GrillaDestacados/GrillaDestacados";
 import { MapaTienda } from "../components/organisms/MapaTienda/MapaTienda";
 import { tienda } from "../data/tienda";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 import { nosotros } from "../data/nosotros";
 import { useProductos } from "../context/ProductosContext";
@@ -19,7 +19,7 @@ export default function NosotrosPage() {
   )
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <SeccionPresentacion
         titulo={nosotros.titulo}
         texto={nosotros.subtitulo}
@@ -38,6 +38,6 @@ export default function NosotrosPage() {
       <GrillaDestacados destacados={destacados} className="mt-2 mb-5" />
 
       <MapaTienda tienda={tienda} />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

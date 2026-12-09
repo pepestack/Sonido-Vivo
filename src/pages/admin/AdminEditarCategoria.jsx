@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { MensajeEstado } from '../../components/atoms/MensajeEstado/MensajeEstado'
 import { AvisoVacio } from '../../components/molecules/AvisoVacio/AvisoVacio'
 import { FormularioCategoria } from '../../components/organisms/FormularioCategoria/FormularioCategoria'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { useCategorias } from '../../context/CategoriasContext'
 import { useProductos } from '../../context/ProductosContext'
 import { useTituloPagina } from '../../hooks/useTituloPagina'
@@ -22,21 +22,21 @@ export default function AdminEditarCategoria() {
 
   if (categoriasCtx.cargando) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <MensajeEstado tipo="neutro">Cargando categoría...</MensajeEstado>
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
   if (!categoria) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <AvisoVacio
           titulo={categoriasCtx.error || 'Categoría no encontrada'}
           textoBoton="Volver a categorías"
           onAccion={() => navigate('/admin/categorias')}
         />
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
@@ -55,7 +55,7 @@ export default function AdminEditarCategoria() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           {/* key: si cambia la categoría, el formulario se vuelve a montar con su nombre */}
@@ -71,6 +71,6 @@ export default function AdminEditarCategoria() {
           />
         </Col>
       </Row>
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

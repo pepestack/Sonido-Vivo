@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useNavigate, useParams } from 'react-router-dom'
 import { MensajeEstado } from '../../components/atoms/MensajeEstado/MensajeEstado'
-import { PlantillaPrivada } from '../../components/templates/PlantillaPrivada/PlantillaPrivada'
+import { LayoutPrivado } from '../../layouts/LayoutPrivado'
 import { AvisoVacio } from '../../components/molecules/AvisoVacio/AvisoVacio'
 import { FormularioUsuario } from '../../components/organisms/FormularioUsuario/FormularioUsuario'
 import { useTituloPagina } from '../../hooks/useTituloPagina'
@@ -26,15 +26,15 @@ export default function AdminEditarUsuario() {
 
   if (consulta.cargando) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         <MensajeEstado tipo="neutro">Cargando usuario...</MensajeEstado>
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
   if (!usuario) {
     return (
-      <PlantillaPrivada>
+      <LayoutPrivado>
         {consulta.noEncontrado ? (
           <AvisoVacio
             titulo="Usuario no encontrado"
@@ -45,7 +45,7 @@ export default function AdminEditarUsuario() {
         ) : (
           <MensajeEstado tipo="error">{consulta.error}</MensajeEstado>
         )}
-      </PlantillaPrivada>
+      </LayoutPrivado>
     )
   }
 
@@ -64,7 +64,7 @@ export default function AdminEditarUsuario() {
   }
 
   return (
-    <PlantillaPrivada>
+    <LayoutPrivado>
       <Row className="justify-content-center">
         <Col xs={12} lg={8}>
           {/* key: si cambia el usuario, el formulario se vuelve a montar con sus datos */}
@@ -83,6 +83,6 @@ export default function AdminEditarUsuario() {
           />
         </Col>
       </Row>
-    </PlantillaPrivada>
+    </LayoutPrivado>
   )
 }

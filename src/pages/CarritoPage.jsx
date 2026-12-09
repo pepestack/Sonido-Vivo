@@ -7,7 +7,7 @@ import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { ModalConfirmacion } from "../components/molecules/ModalConfirmacion/ModalConfirmacion";
 import { ResumenOrden } from "../components/organisms/ResumenOrden/ResumenOrden";
 import { TablaCarrito } from "../components/organisms/TablaCarrito/TablaCarrito";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useCarrito } from "../context/CarritoContext";
 import { useTituloPagina } from "../hooks/useTituloPagina";
 
@@ -24,19 +24,19 @@ export default function CarritoPage() {
 
   if (carrito.items.length === 0) {
     return (
-      <PlantillaPublica>
+      <LayoutPublico>
         <AvisoVacio
           titulo="Tu carrito está vacío"
           texto="Agrega productos desde el catálogo para comenzar tu compra."
           textoBoton="Ir al catálogo"
           onAccion={() => navigate("/catalogo")}
         />
-      </PlantillaPublica>
+      </LayoutPublico>
     );
   }
 
   return (
-    <PlantillaPublica>
+    <LayoutPublico>
       <Titulo nivel={1} className="h2 mb-4">Carrito de compras</Titulo>
       <Row>
         <Col xs={12} lg={8} className="mb-4">
@@ -72,6 +72,6 @@ export default function CarritoPage() {
         onConfirmar={limpiar}
         onCancelar={() => setConfirmando(false)}
       />
-    </PlantillaPublica>
+    </LayoutPublico>
   );
 }

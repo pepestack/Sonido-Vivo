@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { MensajeEstado } from "../components/atoms/MensajeEstado/MensajeEstado";
 import { AvisoVacio } from "../components/molecules/AvisoVacio/AvisoVacio";
 import { FormularioUsuario } from "../components/organisms/FormularioUsuario/FormularioUsuario";
-import { PlantillaPrivada } from "../components/templates/PlantillaPrivada/PlantillaPrivada";
-import { PlantillaPublica } from "../components/templates/PlantillaPublica/PlantillaPublica";
+import { LayoutPrivado } from "../layouts/LayoutPrivado";
+import { LayoutPublico } from "../layouts/LayoutPublico";
 import { useSesion } from "../context/SesionContext";
 import { comunasDe, regiones } from "../data/ubicaciones";
 import { perfilRequestDto } from "../dto/usuario.dto";
@@ -23,7 +23,7 @@ export default function EditarPerfilPage(props) {
   const [error, setError] = useState("");
   const [erroresServidor, setErroresServidor] = useState(null);
   const [guardando, setGuardando] = useState(false);
-  const Plantilla = props.panel ? PlantillaPrivada : PlantillaPublica;
+  const Plantilla = props.panel ? LayoutPrivado : LayoutPublico;
   const rutaPerfil = props.panel ? "/admin/perfil" : "/perfil";
   useTituloPagina("Editar mi perfil");
 
