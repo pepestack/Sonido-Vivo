@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/0d3608d1-6281-43cd-9c6c-8356147f8acc
 | Swagger UI | `https://<url-id>.lambda-url.<region>.on.aws/api-docs` |
 | Repositorio del backend | [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) |
 | Documentación (ERS, manual de usuario, cobertura) | [Carpeta de Google Drive](https://drive.google.com/drive/folders/1EJjJFc3k6ODmLO0U0dgBItvyFLxsx0sy?usp=sharing) |
-| Video de presentación | **[PENDIENTE: enlace al video]** |
+| Video de presentación | [Enlace a video de presentación](https://drive.google.com/file/d/13K7ZDzBTFcu2AzH3aZlYMlYx4a24GW_s/view?usp=sharing) |
 
 Swagger se abre con la dirección de Lambda, porque Caddy solo reenvía las rutas `/api/`.
 
@@ -59,7 +59,7 @@ Swagger se abre con la dirección de Lambda, porque Caddy solo reenvía las ruta
 
 **Administrador**: todo lo del Vendedor, más la gestión de usuarios, eliminar productos y categorías, y cancelar pedidos *En preparación* (el stock se repone).
 
-**Inicio de sesión con Google** (OAuth 2.0 / OpenID Connect): la API verifica el token de Google y abre la sesión de la cuenta con ese correo; si no existe, lleva al registro con nombre, apellido y correo ya completados.
+**Inicio de sesión con Google** (OAuth 2.0 / OpenID Connect): la API verifica el token de Google y abre la sesión de la cuenta con ese correo; si no existe, lleva al registro con nombre, apellido y correo ya completados. Si no se añade el id del cliente de google cloud en `.env`, el botón simplemente no se muestra.
 
 **Sesión y permisos**: el token JWT se guarda en `localStorage`, por lo que la sesión se conserva al recargar. Las rutas del panel se protegen por rol y la API vuelve a validar cada permiso; si responde `401`, la sesión se cierra.
 
