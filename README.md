@@ -15,16 +15,15 @@
 
 https://github.com/user-attachments/assets/0d3608d1-6281-43cd-9c6c-8356147f8acc
 
-# Equipo Vio Coders
 
 ## Descripción
 
 **Sonido Vivo** es la tienda online de una tienda **ficticia** de instrumentos musicales y equipos de sonido de Viña del Mar. Este repositorio es el frontend (React + Vite); los datos vienen de la API de [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) (Express, PostgreSQL, AWS Lambda y RDS).
 
-### Integrantes (Grupo 1)
-- José Calderón (jv.calderon@duocuc.cl)
-- Sebastian Navarro (seba.navarro@duocuc.cl)
-- Sebastian Apablaza (se.apablazap@duocuc.cl)
+### Integrantes
+- José Calderón
+- Sebastian Navarro
+- Sebastian Apablaza
 
 ## Enlaces
 
@@ -34,8 +33,7 @@ https://github.com/user-attachments/assets/0d3608d1-6281-43cd-9c6c-8356147f8acc
 | API (AWS Lambda) | `https://<url-id>.lambda-url.<region>.on.aws/api/v1` |
 | Swagger UI | `https://<url-id>.lambda-url.<region>.on.aws/api-docs` |
 | Repositorio del backend | [Sonido-Vivo-Backend](https://github.com/pepestack/Sonido-Vivo-Backend) |
-| Documentación (ERS, manual de usuario, cobertura) | [Carpeta de Google Drive](https://drive.google.com/drive/folders/1EJjJFc3k6ODmLO0U0dgBItvyFLxsx0sy?usp=sharing) |
-| Video de presentación | [Enlace a video de presentación](https://drive.google.com/file/d/13K7ZDzBTFcu2AzH3aZlYMlYx4a24GW_s/view?usp=sharing) |
+| Documentación (ERS, manual de usuario, cobertura, solo accesible por miembros de DuocUC) | [Carpeta de Google Drive](https://drive.google.com/drive/folders/1EJjJFc3k6ODmLO0U0dgBItvyFLxsx0sy?usp=sharing) |
 
 Swagger se abre con la dirección de Lambda, porque Caddy solo reenvía las rutas `/api/`.
 
@@ -171,7 +169,7 @@ Animaciones adaptadas al proyecto (no son copias exactas):
 | Image Zoom | [Animate UI](https://animate-ui.com) | Imagen en el detalle de producto |
 | Effect | [Animate UI](https://animate-ui.com) | Entrada de las grillas de categorías y productos |
 
-## Bitácora
+## Bitácora (mes de Octubre)
 
 > **Nota (2026-10-22):** Sebastian Navarro cambió de cuenta de GitHub. Desde hace una semana trabaja solo con **sebi-nvrro**; los commits anteriores firmados como **sebi-nm** también son suyos.
 
